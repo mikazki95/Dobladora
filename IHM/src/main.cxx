@@ -203,7 +203,7 @@ void App::build_operation() {
     modeSwitch_ = new hmi::ModeSwitch(16, 328, 380, 56);
     modeSwitch_->onChange = [this](int index) {
         if (!machine_->canChangeMode()) return;
-        machine_->setMode(index == 0 ? SimMachine::Mode::Manual : SimMachine::Mode::Auto);
+        machine_->setMode(index == 0 ? IMachine::Mode::Manual : IMachine::Mode::Auto);
         update_ui();
     };
 
@@ -243,11 +243,11 @@ void App::build_operation() {
     bendButton_->setSubtitleSize(11);
     bendButton_->setStyle(ui::PANEL, ui::AMBER, ui::TEXT, ui::MUTED, ui::PANEL2);
     bendButton_->onPress = [this]() {
-        machine_->jog(SimMachine::Valve::Forward, true);
+        machine_->jog(IMachine::Valve::Forward, true);
         update_ui();
     };
     bendButton_->onRelease = [this](bool) {
-        machine_->jog(SimMachine::Valve::Forward, false);
+        machine_->jog(IMachine::Valve::Forward, false);
         update_ui();
     };
 
@@ -255,11 +255,11 @@ void App::build_operation() {
     returnButton_->setSubtitleSize(11);
     returnButton_->setStyle(ui::PANEL, ui::AMBER, ui::TEXT, ui::MUTED, ui::PANEL2);
     returnButton_->onPress = [this]() {
-        machine_->jog(SimMachine::Valve::Return, true);
+        machine_->jog(IMachine::Valve::Return, true);
         update_ui();
     };
     returnButton_->onRelease = [this](bool) {
-        machine_->jog(SimMachine::Valve::Return, false);
+        machine_->jog(IMachine::Valve::Return, false);
         update_ui();
     };
 
@@ -435,7 +435,7 @@ void App::update_ui() {
     const bool alarm = machine_->hasAlarm();
     const bool autoActive = machine_->autoActive();
     const bool homed = machine_->homed();
-    const bool manual = machine_->mode() == SimMachine::Mode::Manual;
+    const bool manual = machine_->mode() == IMachine::Mode::Manual;
     const bool clamp = machine_->clampSensor();
 
     // Estado de la barra superior.
@@ -476,10 +476,10 @@ void App::update_ui() {
                    homed ? ui::GREEN : ui::AMBER);
     std::string valve = "REPOSO";
     Fl_Color valveColor = ui::MUTED;
-    if (machine_->valve() == SimMachine::Valve::Forward) {
+    if (machine_->valve() == IMachine::Valve::Forward) {
         valve = "DOBLAR";
         valveColor = ui::GREEN;
-    } else if (machine_->valve() == SimMachine::Valve::Return) {
+    } else if (machine_->valve() == IMachine::Valve::Return) {
         valve = "RETORNAR";
         valveColor = ui::GREEN;
     }
