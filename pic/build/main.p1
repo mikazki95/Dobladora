@@ -1,0 +1,896 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"7415 D:\Trabajo\Dobladora\pic\dfp\PIC18F4550_mini_DFP\xc8\pic\include\proc/pic18f4550.h
+[v _T1CON `Vuc ~T0 @X0 0 e@4045 ]
+"7421
+[s S317 :2 `uc 1 :1 `uc 1 ]
+[n S317 . . NOT_T1SYNC ]
+"7425
+[s S318 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S318 . TMR1ON TMR1CS nT1SYNC T1OSCEN T1CKPS T1RUN RD16 ]
+"7434
+[s S319 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S319 . . T1SYNC . T1CKPS0 T1CKPS1 ]
+"7441
+[s S320 :3 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 ]
+[n S320 . . SOSCEN . T1RD16 ]
+"7420
+[u S316 `S317 1 `S318 1 `S319 1 `S320 1 ]
+[n S316 . . . . . ]
+"7448
+[v _T1CONbits `VS316 ~T0 @X0 0 e@4045 ]
+"7532
+[v _TMR1H `Vuc ~T0 @X0 0 e@4047 ]
+"7525
+[v _TMR1L `Vuc ~T0 @X0 0 e@4046 ]
+"4474
+[s S178 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S178 . TMR1IF TMR2IF CCP1IF SSPIF TXIF RCIF ADIF SPPIF ]
+"4484
+[s S179 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S179 . . TX1IF RC1IF . PSPIF ]
+"4473
+[u S177 `S178 1 `S179 1 ]
+[n S177 . . . ]
+"4492
+[v _PIR1bits `VS177 ~T0 @X0 0 e@3998 ]
+"4390
+[s S175 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S175 . TMR1IE TMR2IE CCP1IE SSPIE TXIE RCIE ADIE SPPIE ]
+"4400
+[s S176 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S176 . . TX1IE RC1IE . PSPIE ]
+"4389
+[u S174 `S175 1 `S176 1 ]
+[n S174 . . . ]
+"4408
+[v _PIE1bits `VS174 ~T0 @X0 0 e@3997 ]
+"4558
+[s S181 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S181 . TMR1IP TMR2IP CCP1IP SSPIP TXIP RCIP ADIP SPPIP ]
+"4568
+[s S182 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S182 . . TX1IP RC1IP . PSPIP ]
+"4557
+[u S180 `S181 1 `S182 1 ]
+[n S180 . . . ]
+"4576
+[v _IPR1bits `VS180 ~T0 @X0 0 e@3999 ]
+"73 ./protocol.h
+[v _proto_build_frame `(uc ~T0 @X0 0 ef7`*uc`uc`uc`uc`uc`*Cuc`uc ]
+"952 ./usb_device_cdc.h
+[v _cdc_trf_state `uc ~T0 @X0 0 e ]
+"695
+[v _putUSBUSART `(v ~T0 @X0 0 ef2`*uc`uc ]
+"46 ./protocol.h
+[s S367 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc -> 32 `i ]
+[n S367 . version node type flags seq len data ]
+[p mainexit ]
+"57
+[s S368 `uc 1 `uc 1 `uc 1 `uc 1 `uc -> 38 `i ]
+[n S368 . state pos len crcLow buf ]
+"15 ./usb_cdc_lib.h
+[v _initUSBLib `(v ~T0 @X0 0 ef ]
+"67 ./protocol.h
+[v _proto_parser_init `(v ~T0 @X0 0 ef1`*S368 ]
+"16 ./usb_cdc_lib.h
+[v _isUSBReady `(uc ~T0 @X0 0 ef ]
+"653 ./usb_device_cdc.h
+[v _getsUSBUSART `(uc ~T0 @X0 0 ef2`*uc`uc ]
+"70 ./protocol.h
+[v _proto_parse_byte `(a ~T0 @X0 0 ef3`*S368`uc`*S367 ]
+"831 ./usb_device_cdc.h
+[v _CDCTxService `(v ~T0 @X0 0 ef ]
+[t ~ __interrupt . k ]
+[t T36 __interrupt ]
+[v F4006 `(v ~T0 @X0 1 tf ]
+"18 ./usb_cdc_lib.h
+[v _processUSBTasks `TF4006 ~T0 @X0 0 e ]
+"5 ./sysconfig.h
+[p x PLLDIV  =  2            ]
+"6
+[p x CPUDIV  =  OSC1_PLL2    ]
+"7
+[p x USBDIV  =  2            ]
+"10
+[p x FOSC  =  HSPLL_HS   ]
+"11
+[p x FCMEN  =  OFF       ]
+"12
+[p x IESO  =  OFF        ]
+"15
+[p x PWRT  =  OFF        ]
+"16
+[p x BOR  =  OFF         ]
+"17
+[p x BORV  =  3          ]
+"18
+[p x VREGEN  =  ON       ]
+"21
+[p x WDT  =  OFF         ]
+"22
+[p x WDTPS  =  32768     ]
+"25
+[p x CCP2MX  =  ON       ]
+"26
+[p x PBADEN  =  ON       ]
+"27
+[p x LPT1OSC  =  OFF     ]
+"28
+[p x MCLRE  =  ON        ]
+"31
+[p x STVREN  =  ON       ]
+"32
+[p x LVP  =  OFF         ]
+"33
+[p x ICPRT  =  OFF       ]
+"34
+[p x XINST  =  OFF       ]
+"37
+[p x CP0  =  OFF         ]
+"38
+[p x CP1  =  OFF         ]
+"39
+[p x CP2  =  OFF         ]
+"40
+[p x CP3  =  OFF         ]
+"43
+[p x CPB  =  OFF         ]
+"44
+[p x CPD  =  OFF         ]
+"47
+[p x WRT0  =  OFF        ]
+"48
+[p x WRT1  =  OFF        ]
+"49
+[p x WRT2  =  OFF        ]
+"50
+[p x WRT3  =  OFF        ]
+"53
+[p x WRTC  =  OFF        ]
+"54
+[p x WRTB  =  OFF        ]
+"55
+[p x WRTD  =  OFF        ]
+"58
+[p x EBTR0  =  OFF       ]
+"59
+[p x EBTR1  =  OFF       ]
+"60
+[p x EBTR2  =  OFF       ]
+"61
+[p x EBTR3  =  OFF       ]
+"64
+[p x EBTRB  =  OFF       ]
+"54 D:\Trabajo\Dobladora\pic\dfp\PIC18F4550_mini_DFP\xc8\pic\include\proc/pic18f4550.h
+[; <" SPPDATA equ 0F62h ;# ">
+"74
+[; <" SPPCFG equ 0F63h ;# ">
+"151
+[; <" SPPEPS equ 0F64h ;# ">
+"225
+[; <" SPPCON equ 0F65h ;# ">
+"251
+[; <" UFRM equ 0F66h ;# ">
+"258
+[; <" UFRML equ 0F66h ;# ">
+"336
+[; <" UFRMH equ 0F67h ;# ">
+"376
+[; <" UIR equ 0F68h ;# ">
+"432
+[; <" UIE equ 0F69h ;# ">
+"488
+[; <" UEIR equ 0F6Ah ;# ">
+"539
+[; <" UEIE equ 0F6Bh ;# ">
+"590
+[; <" USTAT equ 0F6Ch ;# ">
+"650
+[; <" UCON equ 0F6Dh ;# ">
+"701
+[; <" UADDR equ 0F6Eh ;# ">
+"765
+[; <" UCFG equ 0F6Fh ;# ">
+"844
+[; <" UEP0 equ 0F70h ;# ">
+"952
+[; <" UEP1 equ 0F71h ;# ">
+"1060
+[; <" UEP2 equ 0F72h ;# ">
+"1168
+[; <" UEP3 equ 0F73h ;# ">
+"1276
+[; <" UEP4 equ 0F74h ;# ">
+"1384
+[; <" UEP5 equ 0F75h ;# ">
+"1492
+[; <" UEP6 equ 0F76h ;# ">
+"1600
+[; <" UEP7 equ 0F77h ;# ">
+"1708
+[; <" UEP8 equ 0F78h ;# ">
+"1784
+[; <" UEP9 equ 0F79h ;# ">
+"1860
+[; <" UEP10 equ 0F7Ah ;# ">
+"1936
+[; <" UEP11 equ 0F7Bh ;# ">
+"2012
+[; <" UEP12 equ 0F7Ch ;# ">
+"2088
+[; <" UEP13 equ 0F7Dh ;# ">
+"2164
+[; <" UEP14 equ 0F7Eh ;# ">
+"2240
+[; <" UEP15 equ 0F7Fh ;# ">
+"2316
+[; <" PORTA equ 0F80h ;# ">
+"2455
+[; <" PORTB equ 0F81h ;# ">
+"2565
+[; <" PORTC equ 0F82h ;# ">
+"2707
+[; <" PORTD equ 0F83h ;# ">
+"2828
+[; <" PORTE equ 0F84h ;# ">
+"2975
+[; <" LATA equ 0F89h ;# ">
+"3075
+[; <" LATB equ 0F8Ah ;# ">
+"3187
+[; <" LATC equ 0F8Bh ;# ">
+"3265
+[; <" LATD equ 0F8Ch ;# ">
+"3377
+[; <" LATE equ 0F8Dh ;# ">
+"3429
+[; <" TRISA equ 0F92h ;# ">
+"3434
+[; <" DDRA equ 0F92h ;# ">
+"3627
+[; <" TRISB equ 0F93h ;# ">
+"3632
+[; <" DDRB equ 0F93h ;# ">
+"3849
+[; <" TRISC equ 0F94h ;# ">
+"3854
+[; <" DDRC equ 0F94h ;# ">
+"4003
+[; <" TRISD equ 0F95h ;# ">
+"4008
+[; <" DDRD equ 0F95h ;# ">
+"4225
+[; <" TRISE equ 0F96h ;# ">
+"4230
+[; <" DDRE equ 0F96h ;# ">
+"4327
+[; <" OSCTUNE equ 0F9Bh ;# ">
+"4386
+[; <" PIE1 equ 0F9Dh ;# ">
+"4470
+[; <" PIR1 equ 0F9Eh ;# ">
+"4554
+[; <" IPR1 equ 0F9Fh ;# ">
+"4638
+[; <" PIE2 equ 0FA0h ;# ">
+"4709
+[; <" PIR2 equ 0FA1h ;# ">
+"4780
+[; <" IPR2 equ 0FA2h ;# ">
+"4851
+[; <" EECON1 equ 0FA6h ;# ">
+"4917
+[; <" EECON2 equ 0FA7h ;# ">
+"4924
+[; <" EEDATA equ 0FA8h ;# ">
+"4931
+[; <" EEADR equ 0FA9h ;# ">
+"4938
+[; <" RCSTA equ 0FABh ;# ">
+"4943
+[; <" RCSTA1 equ 0FABh ;# ">
+"5148
+[; <" TXSTA equ 0FACh ;# ">
+"5153
+[; <" TXSTA1 equ 0FACh ;# ">
+"5404
+[; <" TXREG equ 0FADh ;# ">
+"5409
+[; <" TXREG1 equ 0FADh ;# ">
+"5416
+[; <" RCREG equ 0FAEh ;# ">
+"5421
+[; <" RCREG1 equ 0FAEh ;# ">
+"5428
+[; <" SPBRG equ 0FAFh ;# ">
+"5433
+[; <" SPBRG1 equ 0FAFh ;# ">
+"5440
+[; <" SPBRGH equ 0FB0h ;# ">
+"5447
+[; <" T3CON equ 0FB1h ;# ">
+"5568
+[; <" TMR3 equ 0FB2h ;# ">
+"5575
+[; <" TMR3L equ 0FB2h ;# ">
+"5582
+[; <" TMR3H equ 0FB3h ;# ">
+"5589
+[; <" CMCON equ 0FB4h ;# ">
+"5679
+[; <" CVRCON equ 0FB5h ;# ">
+"5764
+[; <" ECCP1AS equ 0FB6h ;# ">
+"5769
+[; <" CCP1AS equ 0FB6h ;# ">
+"5926
+[; <" ECCP1DEL equ 0FB7h ;# ">
+"5931
+[; <" CCP1DEL equ 0FB7h ;# ">
+"6064
+[; <" BAUDCON equ 0FB8h ;# ">
+"6069
+[; <" BAUDCTL equ 0FB8h ;# ">
+"6244
+[; <" CCP2CON equ 0FBAh ;# ">
+"6308
+[; <" CCPR2 equ 0FBBh ;# ">
+"6315
+[; <" CCPR2L equ 0FBBh ;# ">
+"6322
+[; <" CCPR2H equ 0FBCh ;# ">
+"6329
+[; <" CCP1CON equ 0FBDh ;# ">
+"6334
+[; <" ECCP1CON equ 0FBDh ;# ">
+"6491
+[; <" CCPR1 equ 0FBEh ;# ">
+"6498
+[; <" CCPR1L equ 0FBEh ;# ">
+"6505
+[; <" CCPR1H equ 0FBFh ;# ">
+"6512
+[; <" ADCON2 equ 0FC0h ;# ">
+"6583
+[; <" ADCON1 equ 0FC1h ;# ">
+"6668
+[; <" ADCON0 equ 0FC2h ;# ">
+"6787
+[; <" ADRES equ 0FC3h ;# ">
+"6794
+[; <" ADRESL equ 0FC3h ;# ">
+"6801
+[; <" ADRESH equ 0FC4h ;# ">
+"6808
+[; <" SSPCON2 equ 0FC5h ;# ">
+"6870
+[; <" SSPCON1 equ 0FC6h ;# ">
+"6940
+[; <" SSPSTAT equ 0FC7h ;# ">
+"7188
+[; <" SSPADD equ 0FC8h ;# ">
+"7195
+[; <" SSPBUF equ 0FC9h ;# ">
+"7202
+[; <" T2CON equ 0FCAh ;# ">
+"7300
+[; <" PR2 equ 0FCBh ;# ">
+"7305
+[; <" MEMCON equ 0FCBh ;# ">
+"7410
+[; <" TMR2 equ 0FCCh ;# ">
+"7417
+[; <" T1CON equ 0FCDh ;# ">
+"7520
+[; <" TMR1 equ 0FCEh ;# ">
+"7527
+[; <" TMR1L equ 0FCEh ;# ">
+"7534
+[; <" TMR1H equ 0FCFh ;# ">
+"7541
+[; <" RCON equ 0FD0h ;# ">
+"7690
+[; <" WDTCON equ 0FD1h ;# ">
+"7718
+[; <" HLVDCON equ 0FD2h ;# ">
+"7723
+[; <" LVDCON equ 0FD2h ;# ">
+"7988
+[; <" OSCCON equ 0FD3h ;# ">
+"8071
+[; <" T0CON equ 0FD5h ;# ">
+"8141
+[; <" TMR0 equ 0FD6h ;# ">
+"8148
+[; <" TMR0L equ 0FD6h ;# ">
+"8155
+[; <" TMR0H equ 0FD7h ;# ">
+"8162
+[; <" STATUS equ 0FD8h ;# ">
+"8233
+[; <" FSR2 equ 0FD9h ;# ">
+"8240
+[; <" FSR2L equ 0FD9h ;# ">
+"8247
+[; <" FSR2H equ 0FDAh ;# ">
+"8254
+[; <" PLUSW2 equ 0FDBh ;# ">
+"8261
+[; <" PREINC2 equ 0FDCh ;# ">
+"8268
+[; <" POSTDEC2 equ 0FDDh ;# ">
+"8275
+[; <" POSTINC2 equ 0FDEh ;# ">
+"8282
+[; <" INDF2 equ 0FDFh ;# ">
+"8289
+[; <" BSR equ 0FE0h ;# ">
+"8296
+[; <" FSR1 equ 0FE1h ;# ">
+"8303
+[; <" FSR1L equ 0FE1h ;# ">
+"8310
+[; <" FSR1H equ 0FE2h ;# ">
+"8317
+[; <" PLUSW1 equ 0FE3h ;# ">
+"8324
+[; <" PREINC1 equ 0FE4h ;# ">
+"8331
+[; <" POSTDEC1 equ 0FE5h ;# ">
+"8338
+[; <" POSTINC1 equ 0FE6h ;# ">
+"8345
+[; <" INDF1 equ 0FE7h ;# ">
+"8352
+[; <" WREG equ 0FE8h ;# ">
+"8359
+[; <" FSR0 equ 0FE9h ;# ">
+"8366
+[; <" FSR0L equ 0FE9h ;# ">
+"8373
+[; <" FSR0H equ 0FEAh ;# ">
+"8380
+[; <" PLUSW0 equ 0FEBh ;# ">
+"8387
+[; <" PREINC0 equ 0FECh ;# ">
+"8394
+[; <" POSTDEC0 equ 0FEDh ;# ">
+"8401
+[; <" POSTINC0 equ 0FEEh ;# ">
+"8408
+[; <" INDF0 equ 0FEFh ;# ">
+"8415
+[; <" INTCON3 equ 0FF0h ;# ">
+"8507
+[; <" INTCON2 equ 0FF1h ;# ">
+"8584
+[; <" INTCON equ 0FF2h ;# ">
+"8701
+[; <" PROD equ 0FF3h ;# ">
+"8708
+[; <" PRODL equ 0FF3h ;# ">
+"8715
+[; <" PRODH equ 0FF4h ;# ">
+"8722
+[; <" TABLAT equ 0FF5h ;# ">
+"8731
+[; <" TBLPTR equ 0FF6h ;# ">
+"8738
+[; <" TBLPTRL equ 0FF6h ;# ">
+"8745
+[; <" TBLPTRH equ 0FF7h ;# ">
+"8752
+[; <" TBLPTRU equ 0FF8h ;# ">
+"8761
+[; <" PCLAT equ 0FF9h ;# ">
+"8768
+[; <" PC equ 0FF9h ;# ">
+"8775
+[; <" PCL equ 0FF9h ;# ">
+"8782
+[; <" PCLATH equ 0FFAh ;# ">
+"8789
+[; <" PCLATU equ 0FFBh ;# ">
+"8796
+[; <" STKPTR equ 0FFCh ;# ">
+"8872
+[; <" TOS equ 0FFDh ;# ">
+"8879
+[; <" TOSL equ 0FFDh ;# ">
+"8886
+[; <" TOSH equ 0FFEh ;# ">
+"8893
+[; <" TOSU equ 0FFFh ;# ">
+"5 ./usb_cdc_lib.h
+[p n 520 ]
+"8
+[p n 759 ]
+"11
+[p n 1510 ]
+"22 main.c
+[v _readBuffer `uc ~T0 @X0 -> 64 `i s ]
+[v F4009 `uc ~T0 @X0 -> 42 `i t ]
+"23
+[v _txQueue `F4009 ~T0 @X0 -> 4 `i s ]
+"24
+[v _txQueueLen `uc ~T0 @X0 -> 4 `i s ]
+"25
+[v _txHead `uc ~T0 @X0 1 s ]
+[i _txHead
+-> -> 0 `ui `uc
+]
+"26
+[v _txTail `uc ~T0 @X0 1 s ]
+[i _txTail
+-> -> 0 `ui `uc
+]
+"27
+[v _txCount `uc ~T0 @X0 1 s ]
+[i _txCount
+-> -> 0 `ui `uc
+]
+"28
+[v _txBusy `a ~T0 @X0 1 s ]
+[i _txBusy
+-> -> 0 `i `a
+]
+"30
+[v _systemMs `Vul ~T0 @X0 1 s ]
+[i _systemMs
+-> -> 0 `ui `ul
+]
+"32
+[v _timer1Init `(v ~T0 @X0 1 sf ]
+{
+[e :U _timer1Init ]
+[f ]
+"33
+[e = _T1CON -> -> 0 `i `uc ]
+"34
+[e = . . _T1CONbits 1 6 -> -> 1 `i `uc ]
+"35
+[e = . . _T1CONbits 1 4 -> -> 3 `i `uc ]
+"36
+[e = _TMR1H -> >> - -> 65536 `ul -> -> 1500 `ui `ul -> 8 `i `uc ]
+"37
+[e = _TMR1L -> & - -> 65536 `ul -> -> 1500 `ui `ul -> -> 255 `ui `ul `uc ]
+"38
+[e = . . _PIR1bits 0 0 -> -> 0 `i `uc ]
+"39
+[e = . . _PIE1bits 0 0 -> -> 1 `i `uc ]
+"40
+[e = . . _IPR1bits 0 0 -> -> 1 `i `uc ]
+"41
+[e = . . _T1CONbits 1 0 -> -> 1 `i `uc ]
+"42
+[e :UE 436 ]
+}
+"44
+[v _queueFrame `(a ~T0 @X0 1 sf6`uc`uc`uc`uc`*Cuc`uc ]
+"45
+{
+[e :U _queueFrame ]
+"44
+[v _node `uc ~T0 @X0 1 r1 ]
+[v _type `uc ~T0 @X0 1 r2 ]
+[v _flags `uc ~T0 @X0 1 r3 ]
+[v _seq `uc ~T0 @X0 1 r4 ]
+"45
+[v _data `*Cuc ~T0 @X0 1 r5 ]
+[v _len `uc ~T0 @X0 1 r6 ]
+[f ]
+"46
+[v _n `uc ~T0 @X0 1 a ]
+"48
+[e $ ! >= -> _txCount `ui -> 4 `ui 438  ]
+[e ) -> -> 0 `i `a ]
+[e $UE 437  ]
+[e :U 438 ]
+"50
+[e = _n ( _proto_build_frame (4 , , , , , , &U *U + &U _txQueue * -> _txTail `ux -> * -> # *U &U *U &U _txQueue `ui -> -> 42 `i `ui `ux _node _type _flags _seq _data _len ]
+"51
+[e $ ! == -> _n `ui -> 0 `ui 439  ]
+[e ) -> -> 0 `i `a ]
+[e $UE 437  ]
+[e :U 439 ]
+"53
+[e = *U + &U _txQueueLen * -> _txTail `ux -> -> # *U &U _txQueueLen `ui `ux _n ]
+"54
+[e = _txTail -> % + -> _txTail `ui -> 1 `ui -> 4 `ui `uc ]
+"55
+[e ++ _txCount -> -> 1 `i `uc ]
+"56
+[e ) -> -> 1 `i `a ]
+[e $UE 437  ]
+"57
+[e :UE 437 ]
+}
+"59
+[v _serviceTx `(v ~T0 @X0 1 sf ]
+{
+[e :U _serviceTx ]
+[f ]
+"60
+[e $ ! != -> _txBusy `i -> 0 `i 441  ]
+{
+"61
+[e $ ! == -> _cdc_trf_state `i -> 0 `i 442  ]
+{
+"62
+[e = _txBusy -> -> 0 `i `a ]
+"63
+[e = _txHead -> % + -> _txHead `ui -> 1 `ui -> 4 `ui `uc ]
+"64
+[e -- _txCount -> -> 1 `i `uc ]
+"65
+}
+[e :U 442 ]
+"66
+[e $UE 440  ]
+"67
+}
+[e :U 441 ]
+"69
+[e $ ! && > -> _txCount `ui -> 0 `ui == -> _cdc_trf_state `i -> 0 `i 443  ]
+{
+"70
+[e ( _putUSBUSART (2 , &U *U + &U _txQueue * -> _txHead `ux -> * -> # *U &U *U &U _txQueue `ui -> -> 42 `i `ui `ux *U + &U _txQueueLen * -> _txHead `ux -> -> # *U &U _txQueueLen `ui `ux ]
+"71
+[e = _txBusy -> -> 1 `i `a ]
+"72
+}
+[e :U 443 ]
+"73
+[e :UE 440 ]
+}
+"75
+[v _sendAck `(v ~T0 @X0 1 sf1`*CS367 ]
+{
+[e :U _sendAck ]
+[v _frame `*CS367 ~T0 @X0 1 r1 ]
+[f ]
+"76
+[e ( _queueFrame (4 , , , , , -> -> 1 `ui `uc -> -> 17 `ui `uc -> -> 0 `ui `uc . *U _frame 4 -> -> 0 `i `*Cuc -> -> 0 `ui `uc ]
+"77
+[e :UE 444 ]
+}
+"79
+[v _sendDone `(v ~T0 @X0 1 sf2`*CS367`uc ]
+{
+[e :U _sendDone ]
+[v _frame `*CS367 ~T0 @X0 1 r1 ]
+[v _op `uc ~T0 @X0 1 r2 ]
+[f ]
+"80
+[e ( _queueFrame (4 , , , , , -> -> 1 `ui `uc -> -> 18 `ui `uc -> -> 0 `ui `uc . *U _frame 4 -> &U _op `*Cuc -> -> 1 `ui `uc ]
+"81
+[e :UE 445 ]
+}
+"83
+[v _sendError `(v ~T0 @X0 1 sf3`*CS367`uc`uc ]
+{
+[e :U _sendError ]
+[v _frame `*CS367 ~T0 @X0 1 r1 ]
+[v _op `uc ~T0 @X0 1 r2 ]
+[v _code `uc ~T0 @X0 1 r3 ]
+[f ]
+"84
+[v _data `uc ~T0 @X0 -> 2 `i a ]
+"85
+[e = *U + &U _data * -> -> -> 0 `i `ui `ux -> -> # *U &U _data `ui `ux _op ]
+"86
+[e = *U + &U _data * -> -> -> 1 `i `ui `ux -> -> # *U &U _data `ui `ux _code ]
+"87
+[e ( _queueFrame (4 , , , , , -> -> 1 `ui `uc -> -> 19 `ui `uc -> -> 0 `ui `uc . *U _frame 4 -> &U _data `*Cuc -> -> 2 `ui `uc ]
+"88
+[e :UE 446 ]
+}
+"90
+[v _handleFrame `(v ~T0 @X0 1 sf1`*CS367 ]
+{
+[e :U _handleFrame ]
+[v _frame `*CS367 ~T0 @X0 1 r1 ]
+[f ]
+"91
+[v _acknowledges `a ~T0 @X0 1 a ]
+"92
+[v _op `uc ~T0 @X0 1 a ]
+"94
+[e $ ! != -> . *U _frame 2 `ui -> 16 `ui 448  ]
+[e $UE 447  ]
+[e :U 448 ]
+"97
+[e $ ! && != -> . *U _frame 1 `ui -> 2 `ui != -> . *U _frame 1 `ui -> 0 `ui 449  ]
+"98
+[e $UE 447  ]
+[e :U 449 ]
+"100
+[e = _acknowledges -> -> != & -> . *U _frame 3 `ui -> 1 `ui -> 0 `ui `i `a ]
+"101
+[e $ ! ! != -> _acknowledges `i -> 0 `i 450  ]
+[e $UE 447  ]
+[e :U 450 ]
+"103
+[e $ ! < -> . *U _frame 5 `ui -> 1 `ui 451  ]
+{
+"104
+[e ( _sendError (3 , , _frame -> -> 0 `ui `uc -> -> 2 `ui `uc ]
+"105
+[e $UE 447  ]
+"106
+}
+[e :U 451 ]
+"108
+[e = _op *U + &U . *U _frame 6 * -> -> -> 0 `i `ui `ux -> -> # *U &U . *U _frame 6 `ui `ux ]
+"109
+[e ( _sendAck (1 _frame ]
+"111
+[e $ ! == -> _op `ui -> 0 `ui 452  ]
+{
+"112
+[e ( _sendDone (2 , _frame _op ]
+"113
+}
+[e $U 453  ]
+[e :U 452 ]
+{
+"114
+[e ( _sendError (3 , , _frame _op -> -> 1 `ui `uc ]
+"115
+}
+[e :U 453 ]
+"116
+[e :UE 447 ]
+}
+[v $root$_main `(v ~T0 @X0 0 e ]
+"118
+[v _main `(v ~T0 @X0 1 ef ]
+{
+[e :U _main ]
+[f ]
+"119
+[v _parser `S368 ~T0 @X0 1 a ]
+"120
+[v _usbReady `a ~T0 @X0 1 a ]
+"121
+[v _wasReady `a ~T0 @X0 1 a ]
+[e = _wasReady -> -> 0 `i `a ]
+"122
+[v _hbSeq `uc ~T0 @X0 1 a ]
+[e = _hbSeq -> -> 0 `ui `uc ]
+"123
+[v _lastHeartbeatMs `ul ~T0 @X0 1 a ]
+[e = _lastHeartbeatMs -> -> 0 `ui `ul ]
+"125
+[e ( _initUSBLib ..  ]
+"126
+[e ( _timer1Init ..  ]
+"127
+[e ( _proto_parser_init (1 &U _parser ]
+"129
+[e :U 456 ]
+{
+"130
+[e = _usbReady -> -> != -> ( _isUSBReady ..  `ui -> 0 `ui `i `a ]
+"132
+[e $ ! != -> _usbReady `i -> _wasReady `i 458  ]
+{
+"133
+[e ( _proto_parser_init (1 &U _parser ]
+"134
+[e $ ! != -> _usbReady `i -> 0 `i 459  ]
+{
+"136
+[e = _lastHeartbeatMs - _systemMs -> -> 3000 `ui `ul ]
+"137
+[e = _hbSeq -> -> 0 `ui `uc ]
+"138
+}
+[e :U 459 ]
+"139
+[e = _wasReady _usbReady ]
+"140
+}
+[e :U 458 ]
+"142
+[e $ ! != -> _usbReady `i -> 0 `i 460  ]
+{
+"143
+[v _numRead `uc ~T0 @X0 1 a ]
+[e = _numRead ( _getsUSBUSART (2 , &U _readBuffer -> -> # _readBuffer `ui `uc ]
+"144
+[v _i `uc ~T0 @X0 1 a ]
+"145
+{
+[e = _i -> -> 0 `ui `uc ]
+[e $U 464  ]
+[e :U 461 ]
+{
+"146
+[v _frame `S367 ~T0 @X0 1 a ]
+"147
+[e $ ! != -> ( _proto_parse_byte (3 , , &U _parser *U + &U _readBuffer * -> _i `ux -> -> # *U &U _readBuffer `ui `ux &U _frame `i -> 0 `i 465  ]
+{
+"148
+[e ( _handleFrame (1 -> &U _frame `*CS367 ]
+"149
+}
+[e :U 465 ]
+"150
+}
+"145
+[e =+ _i -> -> 1 `i `uc ]
+[e :U 464 ]
+[e $ < -> _i `i -> _numRead `i 461  ]
+[e :U 462 ]
+"150
+}
+"152
+{
+"153
+[v _now `ul ~T0 @X0 1 a ]
+[e = _now _systemMs ]
+"154
+[e $ ! >= - _now _lastHeartbeatMs -> -> 3000 `ui `ul 466  ]
+{
+"155
+[v _hbData `uc ~T0 @X0 -> -> 1 `i `ux a ]
+"156
+[e = *U + &U _hbData * -> -> -> 0 `i `ui `ux -> -> # *U &U _hbData `ui `ux -> -> 1 `ui `uc ]
+"157
+[e $ ! != -> ( _queueFrame (4 , , , , , -> -> 1 `ui `uc -> -> 1 `ui `uc -> -> 0 `ui `uc _hbSeq -> &U _hbData `*Cuc -> -> 1 `ui `uc `i -> 0 `i 467  ]
+"158
+{
+"159
+[e ++ _hbSeq -> -> 1 `i `uc ]
+"160
+[e = _lastHeartbeatMs _now ]
+"161
+}
+[e :U 467 ]
+"162
+}
+[e :U 466 ]
+"163
+}
+"164
+}
+[e :U 460 ]
+"166
+[e ( _serviceTx ..  ]
+"167
+[e ( _CDCTxService ..  ]
+"168
+}
+[e :U 455 ]
+"129
+[e $U 456  ]
+[e :U 457 ]
+"169
+[e :UE 454 ]
+}
+[v $root$_mainISR `(v ~T0 @X0 0 e ]
+"171
+[v _mainISR `(v ~T36 @X0 1 ef ]
+{
+[e :U _mainISR ]
+[f ]
+"172
+[e ( _processUSBTasks ..  ]
+"174
+[e $ ! != -> . . _PIR1bits 0 0 `i -> 0 `i 469  ]
+{
+"175
+[e = . . _PIR1bits 0 0 -> -> 0 `i `uc ]
+"176
+[e = _TMR1H -> >> - -> 65536 `ul -> -> 1500 `ui `ul -> 8 `i `uc ]
+"177
+[e = _TMR1L -> & - -> 65536 `ul -> -> 1500 `ui `ul -> -> 255 `ui `ul `uc ]
+"178
+[e ++ _systemMs -> -> 1 `i `Vul ]
+"179
+}
+[e :U 469 ]
+"180
+[e :UE 468 ]
+}

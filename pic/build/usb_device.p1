@@ -1,0 +1,2812 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"141 usb_device.c
+[c E3643 0 1 2 4 8 16 32 .. ]
+[n E3643 . DETACHED_STATE ATTACHED_STATE POWERED_STATE DEFAULT_STATE ADR_PENDING_STATE ADDRESS_STATE CONFIGURED_STATE  ]
+"276 ./usb_hal_pic18.h
+[s S411 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S411 . BC8 BC9 BSTALL DTSEN INCDIS KEN DTS UOWN ]
+"287
+[s S412 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S412 . . PID0 PID1 PID2 PID3 . ]
+"297
+[s S413 :2 `uc 1 :4 `uc 1 :2 `uc 1 ]
+[n S413 . . PID . ]
+"274
+[u S410 `uc 1 `S411 1 `S412 1 `S413 1 ]
+[n S410 _BD_STAT Val . . . ]
+"308
+[s S415 `S410 1 `uc 1 `uc 1 `uc 1 ]
+[n S415 . STAT CNT ADRL ADRH ]
+"315
+[s S416 :8 `uc 1 :8 `uc 1 `us 1 ]
+[n S416 . . . ADR ]
+"306
+[u S414 `S415 1 `S416 1 `ul 1 `uc -> 4 `i ]
+[n S414 __BDT . . Val v ]
+"1997 ./usb_device.h
+[u S403 `*uc 1 `*Cuc 1 `*us 1 `*Cus 1 ]
+[n S403 . bRam bRom wRam wRom ]
+"2008
+[s S405 :1 `uc 1 :5 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S405 . ctrl_trf_mem reserved includeZero busy ]
+"2006
+[u S404 `S405 1 `uc 1 ]
+[n S404 . bits Val ]
+"1985
+[s S401 `uc 1 `uc 1 ]
+[n S401 . LB HB ]
+"1981
+[u S400 `us 1 `uc -> 2 `i `S401 1 ]
+[n S400 . Val v byte ]
+"1995
+[s S402 `S403 1 `S404 1 `S400 1 ]
+[n S402 . pSrc info wCount ]
+"2028
+[u S407 `*uc 1 `*us 1 ]
+[n S407 . bRam wRam ]
+"2037
+[s S409 :7 `uc 1 :1 `uc 1 ]
+[n S409 . reserved busy ]
+"2035
+[u S408 `S409 1 `uc 1 ]
+[n S408 . bits Val ]
+[v F3772 `(v ~T0 @X0 0 tf ]
+"2026
+[s S406 `S407 1 `S408 1 `S400 1 `*F3772 1 ]
+[n S406 . pDst info wCount pFunc ]
+"328 ./usb_hal_pic18.h
+[s S418 :1 `uc 1 :1 `uc 1 :1 `uc 1 :4 `uc 1 ]
+[n S418 . filler1 ping_pong direction endpoint_number ]
+"326
+[u S417 `S418 1 `uc 1 ]
+[n S417 __USTAT . Val ]
+"38 ./usb_device_local.h
+[s S435 :1 `uc 1 :1 `uc 1 ]
+[n S435 . ping_pong_state transfer_terminated ]
+"36
+[u S434 `S435 1 `uc 1 ]
+[n S434 . bits Val ]
+"272 ./usb_ch9.h
+[s S382 `uc 1 `uc 1 `us 1 `us 1 `us 1 ]
+[n S382 . bmRequestType bRequest wValue wIndex wLength ]
+"288
+[s S385 `uc 1 `uc 1 ]
+[n S385 . LB HB ]
+"284
+[u S384 `us 1 `uc -> 2 `i `S385 1 ]
+[n S384 . Val v byte ]
+"299
+[s S387 `uc 1 `uc 1 ]
+[n S387 . LB HB ]
+"295
+[u S386 `us 1 `uc -> 2 `i `S387 1 ]
+[n S386 . Val v byte ]
+"310
+[s S389 `uc 1 `uc 1 ]
+[n S389 . LB HB ]
+"306
+[u S388 `us 1 `uc -> 2 `i `S389 1 ]
+[n S388 . Val v byte ]
+"280
+[s S383 :8 `uc 1 :8 `uc 1 `S384 1 `S386 1 `S388 1 ]
+[n S383 . . . W_Value W_Index W_Length ]
+"317
+[s S390 :5 `uc 1 :2 `uc 1 :1 `uc 1 :8 `uc 1 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 ]
+[n S390 . Recipient RequestType DataDir . bFeature . . . . . ]
+"335
+[s S393 :5 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S393 . recipient type direction ]
+"332
+[u S392 `uc 1 `S393 1 ]
+[n S392 . bmRequestType . ]
+"330
+[s S391 `S392 1 ]
+[n S391 . requestInfo ]
+"343
+[s S394 :8 `uc 1 :8 `uc 1 `uc 1 `uc 1 `us 1 :8 `uc 1 :8 `uc 1 ]
+[n S394 . . . bDscIndex bDescriptorType wLangID . . ]
+"353
+[s S395 :8 `uc 1 :8 `uc 1 `uc 1 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 ]
+[n S395 . . . bDevADR bDevADRH . . . . ]
+"364
+[s S396 :8 `uc 1 :8 `uc 1 `uc 1 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 ]
+[n S396 . . . bConfigurationValue bCfgRSD . . . . ]
+"375
+[s S397 :8 `uc 1 :8 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 :8 `uc 1 :8 `uc 1 ]
+[n S397 . . . bAltID bAltID_H bIntfID bIntfID_H . . ]
+"386
+[s S398 :8 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 `uc 1 `uc 1 :8 `uc 1 :8 `uc 1 ]
+[n S398 . . . . . bEPID bEPID_H . . ]
+"397
+[s S399 :8 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 :4 `uc 1 :3 `uc 1 :1 `uc 1 :8 `uc 1 :8 `uc 1 :8 `uc 1 ]
+[n S399 . . . . . EPNum . EPDir . . . ]
+"269
+[u S381 `S382 1 `S383 1 `S390 1 `S391 1 `S394 1 `S395 1 `S396 1 `S397 1 `S398 1 `S399 1 ]
+[n S381 . . . . . . . . . . . ]
+"4642 D:\Trabajo\Dobladora\pic\dfp\PIC18F4550_mini_DFP\xc8\pic\include\proc/pic18f4550.h
+[s S184 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S184 . CCP2IE TMR3IE HLVDIE BCLIE EEIE USBIE CMIE OSCFIE ]
+"4652
+[s S185 :2 `uc 1 :1 `uc 1 ]
+[n S185 . . LVDIE ]
+"4641
+[u S183 `S184 1 `S185 1 ]
+[n S183 . . . ]
+"4657
+[v _PIE2bits `VS183 ~T0 @X0 0 e@4000 ]
+"486
+[v _UEIR `Vuc ~T0 @X0 0 e@3946 ]
+"374
+[v _UIR `Vuc ~T0 @X0 0 e@3944 ]
+"842
+[v _UEP0 `Vuc ~T0 @X0 0 e@3952 ]
+"29 D:\Program Files\Microchip\xc8\v4.00\pic\include\c99/string.h
+[v _memset `(*v ~T0 @X0 0 ef3`*v`i`ui ]
+"950 D:\Trabajo\Dobladora\pic\dfp\PIC18F4550_mini_DFP\xc8\pic\include\proc/pic18f4550.h
+[v _UEP1 `Vuc ~T0 @X0 0 e@3953 ]
+"763
+[v _UCFG `Vuc ~T0 @X0 0 e@3951 ]
+"537
+[v _UEIE `Vuc ~T0 @X0 0 e@3947 ]
+"430
+[v _UIE `Vuc ~T0 @X0 0 e@3945 ]
+"654
+[s S36 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S36 . . SUSPND RESUME USBEN PKTDIS SE0 PPBRST ]
+"653
+[u S35 `S36 1 ]
+[n S35 . . ]
+"664
+[v _UCONbits `VS35 ~T0 @X0 0 e@3949 ]
+"699
+[v _UADDR `Vuc ~T0 @X0 0 e@3950 ]
+"380
+[s S25 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S25 . URSTIF UERRIF ACTVIF TRNIF IDLEIF STALLIF SOFIF ]
+"379
+[u S24 `S25 1 ]
+[n S24 . . ]
+"390
+[v _UIRbits `VS24 ~T0 @X0 0 e@3944 ]
+"436
+[s S27 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S27 . URSTIE UERRIE ACTVIE TRNIE IDLEIE STALLIE SOFIE ]
+"435
+[u S26 `S27 1 ]
+[n S26 . . ]
+"446
+[v _UIEbits `VS26 ~T0 @X0 0 e@3945 ]
+"248 usb_device.c
+[v _USBWakeFromSuspend `(v ~T0 @X0 0 sf ]
+"4713 D:\Trabajo\Dobladora\pic\dfp\PIC18F4550_mini_DFP\xc8\pic\include\proc/pic18f4550.h
+[s S187 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S187 . CCP2IF TMR3IF HLVDIF BCLIF EEIF USBIF CMIF OSCFIF ]
+"4723
+[s S188 :2 `uc 1 :1 `uc 1 ]
+[n S188 . . LVDIF ]
+"4712
+[u S186 `S187 1 `S188 1 ]
+[n S186 . . . ]
+"4728
+[v _PIR2bits `VS186 ~T0 @X0 0 e@4001 ]
+"249 usb_device.c
+[v _USBSuspend `(v ~T0 @X0 0 sf ]
+"719
+[c E3392 0 1 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 400 500 600 700 800 900 1000 10000 32767 .. ]
+[n E3392 . EVENT_NONE EVENT_DEVICE_STACK_BASE EVENT_HOST_STACK_BASE EVENT_HUB_ATTACH EVENT_STALL EVENT_VBUS_SES_REQUEST EVENT_VBUS_OVERCURRENT EVENT_VBUS_REQUEST_POWER EVENT_VBUS_RELEASE_POWER EVENT_VBUS_POWER_AVAILABLE EVENT_UNSUPPORTED_DEVICE EVENT_CANNOT_ENUMERATE EVENT_CLIENT_INIT_ERROR EVENT_OUT_OF_MEMORY EVENT_UNSPECIFIED_ERROR EVENT_DETACH EVENT_TRANSFER EVENT_SOF EVENT_RESUME EVENT_SUSPEND EVENT_RESET EVENT_DATA_ISOC_READ EVENT_DATA_ISOC_WRITE EVENT_OVERRIDE_CLIENT_DRIVER_SELECTION EVENT_1MS EVENT_ALT_INTERFACE EVENT_HOLD_BEFORE_CONFIGURATION EVENT_GENERIC_BASE EVENT_MSD_BASE EVENT_HID_BASE EVENT_PRINTER_BASE EVENT_CDC_BASE EVENT_CHARGER_BASE EVENT_AUDIO_BASE EVENT_USER_BASE EVENT_BUS_ERROR  ]
+"233
+[v _USER_USB_CALLBACK_EVENT_HANDLER `(a ~T0 @X0 0 ef3`E3392`*v`us ]
+"1808 ./usb_device.h
+[v _USBIncrement1msInternalTimers `(v ~T0 @X0 0 ef ]
+"678
+[v _USBCtrlEPAllowStatusStage `(v ~T0 @X0 0 ef ]
+"250 usb_device.c
+[v _USBStallHandler `(v ~T0 @X0 0 sf ]
+"588 D:\Trabajo\Dobladora\pic\dfp\PIC18F4550_mini_DFP\xc8\pic\include\proc/pic18f4550.h
+[v _USTAT `Vuc ~T0 @X0 0 e@3948 ]
+"235 usb_device.c
+[v _USBCtrlEPService `(v ~T0 @X0 0 sf ]
+"247
+[v _USBConfigureEndpoint `(v ~T0 @X0 0 sf2`uc`uc ]
+"648 D:\Trabajo\Dobladora\pic\dfp\PIC18F4550_mini_DFP\xc8\pic\include\proc/pic18f4550.h
+[v _UCON `Vuc ~T0 @X0 0 e@3949 ]
+"4784
+[s S190 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S190 . CCP2IP TMR3IP HLVDIP BCLIP EEIP USBIP CMIP OSCFIP ]
+"4794
+[s S191 :2 `uc 1 :1 `uc 1 ]
+[n S191 . . LVDIP ]
+"4783
+[u S189 `S190 1 `S191 1 ]
+[n S189 . . . ]
+"4799
+[v _IPR2bits `VS189 ~T0 @X0 0 e@4002 ]
+"241 usb_device.c
+[v _USBCtrlTrfTxService `(v ~T0 @X0 0 sf ]
+[v F4096 `(v ~T0 @X0 0 tf ]
+"2023
+[c E3652 1 2 3 4 5 .. ]
+[n E3652 . EVENT_CONFIGURED EVENT_SET_DESCRIPTOR EVENT_EP0_REQUEST EVENT_ATTACH EVENT_TRANSFER_TERMINATED  ]
+"72 ./usb_ch9.h
+[s S373 `uc 1 `uc 1 `us 1 `uc 1 `uc 1 `uc 1 `uc 1 `us 1 `us 1 `us 1 `uc 1 `uc 1 `uc 1 `uc 1 ]
+[n S373 _USB_DEVICE_DESCRIPTOR bLength bDescriptorType bcdUSB bDeviceClass bDeviceSubClass bDeviceProtocol bMaxPacketSize0 idVendor idProduct bcdDevice iManufacturer iProduct iSerialNumber bNumConfigurations ]
+"215 usb_device.c
+[v _device_dsc `CS373 ~T0 @X0 0 e ]
+[v F4025 `*Cuc ~T0 @X0 1 t ]
+"222
+[v _USB_CD_Ptr `C*Cuc ~T0 @X0 -> 0 `x e ]
+[v F4028 `*Cuc ~T0 @X0 1 t ]
+"225
+[v _USB_SD_Ptr `C*Cuc ~T0 @X0 -> 0 `x e ]
+"848 D:\Trabajo\Dobladora\pic\dfp\PIC18F4550_mini_DFP\xc8\pic\include\proc/pic18f4550.h
+[s S45 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S45 . EPSTALL EPINEN EPOUTEN EPCONDIS EPHSHK ]
+"855
+[s S46 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S46 . EP0STALL EP0INEN EP0OUTEN EP0CONDIS EP0HSHK ]
+"862
+[s S47 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S47 . EPSTALL0 EPINEN0 EPOUTEN0 EPCONDIS0 EPHSHK0 ]
+"847
+[u S44 `S45 1 `S46 1 `S47 1 ]
+[n S44 . . . . ]
+"870
+[v _UEP0bits `VS44 ~T0 @X0 0 e@3952 ]
+"27 D:\Program Files\Microchip\xc8\v4.00\pic\include\c99/string.h
+[v _memcpy `(*v ~T0 @X0 0 ef3`*v`*Cv`ui ]
+"236 usb_device.c
+[v _USBCtrlTrfSetupHandler `(v ~T0 @X0 0 sf ]
+"246
+[v _USBCtrlTrfOutHandler `(v ~T0 @X0 0 sf ]
+"237
+[v _USBCtrlTrfInHandler `(v ~T0 @X0 0 sf ]
+"238
+[v _USBCheckStdRequest `(v ~T0 @X0 0 sf ]
+[v F4131 `(v ~T0 @X0 0 tf ]
+"245
+[v _USBStdFeatureReqHandler `(v ~T0 @X0 0 sf ]
+"54 D:\Trabajo\Dobladora\pic\dfp\PIC18F4550_mini_DFP\xc8\pic\include\proc/pic18f4550.h
+[; <" SPPDATA equ 0F62h ;# ">
+"74
+[; <" SPPCFG equ 0F63h ;# ">
+"151
+[; <" SPPEPS equ 0F64h ;# ">
+"225
+[; <" SPPCON equ 0F65h ;# ">
+"251
+[; <" UFRM equ 0F66h ;# ">
+"258
+[; <" UFRML equ 0F66h ;# ">
+"336
+[; <" UFRMH equ 0F67h ;# ">
+"376
+[; <" UIR equ 0F68h ;# ">
+"432
+[; <" UIE equ 0F69h ;# ">
+"488
+[; <" UEIR equ 0F6Ah ;# ">
+"539
+[; <" UEIE equ 0F6Bh ;# ">
+"590
+[; <" USTAT equ 0F6Ch ;# ">
+"650
+[; <" UCON equ 0F6Dh ;# ">
+"701
+[; <" UADDR equ 0F6Eh ;# ">
+"765
+[; <" UCFG equ 0F6Fh ;# ">
+"844
+[; <" UEP0 equ 0F70h ;# ">
+"952
+[; <" UEP1 equ 0F71h ;# ">
+"1060
+[; <" UEP2 equ 0F72h ;# ">
+"1168
+[; <" UEP3 equ 0F73h ;# ">
+"1276
+[; <" UEP4 equ 0F74h ;# ">
+"1384
+[; <" UEP5 equ 0F75h ;# ">
+"1492
+[; <" UEP6 equ 0F76h ;# ">
+"1600
+[; <" UEP7 equ 0F77h ;# ">
+"1708
+[; <" UEP8 equ 0F78h ;# ">
+"1784
+[; <" UEP9 equ 0F79h ;# ">
+"1860
+[; <" UEP10 equ 0F7Ah ;# ">
+"1936
+[; <" UEP11 equ 0F7Bh ;# ">
+"2012
+[; <" UEP12 equ 0F7Ch ;# ">
+"2088
+[; <" UEP13 equ 0F7Dh ;# ">
+"2164
+[; <" UEP14 equ 0F7Eh ;# ">
+"2240
+[; <" UEP15 equ 0F7Fh ;# ">
+"2316
+[; <" PORTA equ 0F80h ;# ">
+"2455
+[; <" PORTB equ 0F81h ;# ">
+"2565
+[; <" PORTC equ 0F82h ;# ">
+"2707
+[; <" PORTD equ 0F83h ;# ">
+"2828
+[; <" PORTE equ 0F84h ;# ">
+"2975
+[; <" LATA equ 0F89h ;# ">
+"3075
+[; <" LATB equ 0F8Ah ;# ">
+"3187
+[; <" LATC equ 0F8Bh ;# ">
+"3265
+[; <" LATD equ 0F8Ch ;# ">
+"3377
+[; <" LATE equ 0F8Dh ;# ">
+"3429
+[; <" TRISA equ 0F92h ;# ">
+"3434
+[; <" DDRA equ 0F92h ;# ">
+"3627
+[; <" TRISB equ 0F93h ;# ">
+"3632
+[; <" DDRB equ 0F93h ;# ">
+"3849
+[; <" TRISC equ 0F94h ;# ">
+"3854
+[; <" DDRC equ 0F94h ;# ">
+"4003
+[; <" TRISD equ 0F95h ;# ">
+"4008
+[; <" DDRD equ 0F95h ;# ">
+"4225
+[; <" TRISE equ 0F96h ;# ">
+"4230
+[; <" DDRE equ 0F96h ;# ">
+"4327
+[; <" OSCTUNE equ 0F9Bh ;# ">
+"4386
+[; <" PIE1 equ 0F9Dh ;# ">
+"4470
+[; <" PIR1 equ 0F9Eh ;# ">
+"4554
+[; <" IPR1 equ 0F9Fh ;# ">
+"4638
+[; <" PIE2 equ 0FA0h ;# ">
+"4709
+[; <" PIR2 equ 0FA1h ;# ">
+"4780
+[; <" IPR2 equ 0FA2h ;# ">
+"4851
+[; <" EECON1 equ 0FA6h ;# ">
+"4917
+[; <" EECON2 equ 0FA7h ;# ">
+"4924
+[; <" EEDATA equ 0FA8h ;# ">
+"4931
+[; <" EEADR equ 0FA9h ;# ">
+"4938
+[; <" RCSTA equ 0FABh ;# ">
+"4943
+[; <" RCSTA1 equ 0FABh ;# ">
+"5148
+[; <" TXSTA equ 0FACh ;# ">
+"5153
+[; <" TXSTA1 equ 0FACh ;# ">
+"5404
+[; <" TXREG equ 0FADh ;# ">
+"5409
+[; <" TXREG1 equ 0FADh ;# ">
+"5416
+[; <" RCREG equ 0FAEh ;# ">
+"5421
+[; <" RCREG1 equ 0FAEh ;# ">
+"5428
+[; <" SPBRG equ 0FAFh ;# ">
+"5433
+[; <" SPBRG1 equ 0FAFh ;# ">
+"5440
+[; <" SPBRGH equ 0FB0h ;# ">
+"5447
+[; <" T3CON equ 0FB1h ;# ">
+"5568
+[; <" TMR3 equ 0FB2h ;# ">
+"5575
+[; <" TMR3L equ 0FB2h ;# ">
+"5582
+[; <" TMR3H equ 0FB3h ;# ">
+"5589
+[; <" CMCON equ 0FB4h ;# ">
+"5679
+[; <" CVRCON equ 0FB5h ;# ">
+"5764
+[; <" ECCP1AS equ 0FB6h ;# ">
+"5769
+[; <" CCP1AS equ 0FB6h ;# ">
+"5926
+[; <" ECCP1DEL equ 0FB7h ;# ">
+"5931
+[; <" CCP1DEL equ 0FB7h ;# ">
+"6064
+[; <" BAUDCON equ 0FB8h ;# ">
+"6069
+[; <" BAUDCTL equ 0FB8h ;# ">
+"6244
+[; <" CCP2CON equ 0FBAh ;# ">
+"6308
+[; <" CCPR2 equ 0FBBh ;# ">
+"6315
+[; <" CCPR2L equ 0FBBh ;# ">
+"6322
+[; <" CCPR2H equ 0FBCh ;# ">
+"6329
+[; <" CCP1CON equ 0FBDh ;# ">
+"6334
+[; <" ECCP1CON equ 0FBDh ;# ">
+"6491
+[; <" CCPR1 equ 0FBEh ;# ">
+"6498
+[; <" CCPR1L equ 0FBEh ;# ">
+"6505
+[; <" CCPR1H equ 0FBFh ;# ">
+"6512
+[; <" ADCON2 equ 0FC0h ;# ">
+"6583
+[; <" ADCON1 equ 0FC1h ;# ">
+"6668
+[; <" ADCON0 equ 0FC2h ;# ">
+"6787
+[; <" ADRES equ 0FC3h ;# ">
+"6794
+[; <" ADRESL equ 0FC3h ;# ">
+"6801
+[; <" ADRESH equ 0FC4h ;# ">
+"6808
+[; <" SSPCON2 equ 0FC5h ;# ">
+"6870
+[; <" SSPCON1 equ 0FC6h ;# ">
+"6940
+[; <" SSPSTAT equ 0FC7h ;# ">
+"7188
+[; <" SSPADD equ 0FC8h ;# ">
+"7195
+[; <" SSPBUF equ 0FC9h ;# ">
+"7202
+[; <" T2CON equ 0FCAh ;# ">
+"7300
+[; <" PR2 equ 0FCBh ;# ">
+"7305
+[; <" MEMCON equ 0FCBh ;# ">
+"7410
+[; <" TMR2 equ 0FCCh ;# ">
+"7417
+[; <" T1CON equ 0FCDh ;# ">
+"7520
+[; <" TMR1 equ 0FCEh ;# ">
+"7527
+[; <" TMR1L equ 0FCEh ;# ">
+"7534
+[; <" TMR1H equ 0FCFh ;# ">
+"7541
+[; <" RCON equ 0FD0h ;# ">
+"7690
+[; <" WDTCON equ 0FD1h ;# ">
+"7718
+[; <" HLVDCON equ 0FD2h ;# ">
+"7723
+[; <" LVDCON equ 0FD2h ;# ">
+"7988
+[; <" OSCCON equ 0FD3h ;# ">
+"8071
+[; <" T0CON equ 0FD5h ;# ">
+"8141
+[; <" TMR0 equ 0FD6h ;# ">
+"8148
+[; <" TMR0L equ 0FD6h ;# ">
+"8155
+[; <" TMR0H equ 0FD7h ;# ">
+"8162
+[; <" STATUS equ 0FD8h ;# ">
+"8233
+[; <" FSR2 equ 0FD9h ;# ">
+"8240
+[; <" FSR2L equ 0FD9h ;# ">
+"8247
+[; <" FSR2H equ 0FDAh ;# ">
+"8254
+[; <" PLUSW2 equ 0FDBh ;# ">
+"8261
+[; <" PREINC2 equ 0FDCh ;# ">
+"8268
+[; <" POSTDEC2 equ 0FDDh ;# ">
+"8275
+[; <" POSTINC2 equ 0FDEh ;# ">
+"8282
+[; <" INDF2 equ 0FDFh ;# ">
+"8289
+[; <" BSR equ 0FE0h ;# ">
+"8296
+[; <" FSR1 equ 0FE1h ;# ">
+"8303
+[; <" FSR1L equ 0FE1h ;# ">
+"8310
+[; <" FSR1H equ 0FE2h ;# ">
+"8317
+[; <" PLUSW1 equ 0FE3h ;# ">
+"8324
+[; <" PREINC1 equ 0FE4h ;# ">
+"8331
+[; <" POSTDEC1 equ 0FE5h ;# ">
+"8338
+[; <" POSTINC1 equ 0FE6h ;# ">
+"8345
+[; <" INDF1 equ 0FE7h ;# ">
+"8352
+[; <" WREG equ 0FE8h ;# ">
+"8359
+[; <" FSR0 equ 0FE9h ;# ">
+"8366
+[; <" FSR0L equ 0FE9h ;# ">
+"8373
+[; <" FSR0H equ 0FEAh ;# ">
+"8380
+[; <" PLUSW0 equ 0FEBh ;# ">
+"8387
+[; <" PREINC0 equ 0FECh ;# ">
+"8394
+[; <" POSTDEC0 equ 0FEDh ;# ">
+"8401
+[; <" POSTINC0 equ 0FEEh ;# ">
+"8408
+[; <" INDF0 equ 0FEFh ;# ">
+"8415
+[; <" INTCON3 equ 0FF0h ;# ">
+"8507
+[; <" INTCON2 equ 0FF1h ;# ">
+"8584
+[; <" INTCON equ 0FF2h ;# ">
+"8701
+[; <" PROD equ 0FF3h ;# ">
+"8708
+[; <" PRODL equ 0FF3h ;# ">
+"8715
+[; <" PRODH equ 0FF4h ;# ">
+"8722
+[; <" TABLAT equ 0FF5h ;# ">
+"8731
+[; <" TBLPTR equ 0FF6h ;# ">
+"8738
+[; <" TBLPTRL equ 0FF6h ;# ">
+"8745
+[; <" TBLPTRH equ 0FF7h ;# ">
+"8752
+[; <" TBLPTRU equ 0FF8h ;# ">
+"8761
+[; <" PCLAT equ 0FF9h ;# ">
+"8768
+[; <" PC equ 0FF9h ;# ">
+"8775
+[; <" PCL equ 0FF9h ;# ">
+"8782
+[; <" PCLATH equ 0FFAh ;# ">
+"8789
+[; <" PCLATU equ 0FFBh ;# ">
+"8796
+[; <" STKPTR equ 0FFCh ;# ">
+"8872
+[; <" TOS equ 0FFDh ;# ">
+"8879
+[; <" TOSL equ 0FFDh ;# ">
+"8886
+[; <" TOSH equ 0FFEh ;# ">
+"8893
+[; <" TOSU equ 0FFFh ;# ">
+"109 usb_device.c
+[p n 1090 ]
+"111
+[p n 1471 ]
+"141
+[v _USBDeviceState `VE3643 ~T0 @X0 1 e ]
+"142
+[v _USBActiveConfiguration `Vuc ~T0 @X0 1 e ]
+"143
+[v _USBAlternateInterface `Vuc ~T0 @X0 -> 2 `i e ]
+"144
+[v _pBDTEntryEP0OutCurrent `*VS414 ~T0 @X0 1 e ]
+"145
+[v _pBDTEntryEP0OutNext `*VS414 ~T0 @X0 1 e ]
+"146
+[v _pBDTEntryOut `*VS414 ~T0 @X0 -> 3 `i e ]
+"147
+[v _pBDTEntryIn `*VS414 ~T0 @X0 -> 3 `i e ]
+"148
+[v _shortPacketStatus `Vuc ~T0 @X0 1 e ]
+"149
+[v _controlTransferState `Vuc ~T0 @X0 1 e ]
+"150
+[v _inPipes `VS402 ~T0 @X0 -> -> 1 `i `ux e ]
+"151
+[v _outPipes `VS406 ~T0 @X0 -> -> 1 `i `ux e ]
+"152
+[v _pDst `*Vuc ~T0 @X0 1 e ]
+"153
+[v _RemoteWakeup `Va ~T0 @X0 1 e ]
+"154
+[v _USBBusIsSuspended `Va ~T0 @X0 1 e ]
+"155
+[v _USTATcopy `VS417 ~T0 @X0 1 e ]
+"156
+[v _endpoint_number `Vuc ~T0 @X0 1 e ]
+"157
+[v _BothEP0OutUOWNsSet `Va ~T0 @X0 1 e ]
+"158
+[v _ep_data_in `VS434 ~T0 @X0 -> 3 `i e ]
+"159
+[v _ep_data_out `VS434 ~T0 @X0 -> 3 `i e ]
+"160
+[v _USBStatusStageTimeoutCounter `Vuc ~T0 @X0 1 e ]
+"161
+[v _USBDeferStatusStagePacket `Va ~T0 @X0 1 e ]
+"162
+[v _USBStatusStageEnabledFlag1 `Va ~T0 @X0 1 e ]
+"163
+[v _USBStatusStageEnabledFlag2 `Va ~T0 @X0 1 e ]
+"164
+[v _USBDeferINDataStagePackets `Va ~T0 @X0 1 e ]
+"165
+[v _USBDeferOUTDataStagePackets `Va ~T0 @X0 1 e ]
+"166
+[v _USB1msTickCount `Vul ~T0 @X0 1 e ]
+"167
+[v _USBTicksSinceSuspendEnd `Vuc ~T0 @X0 1 e ]
+"174
+[v _BDT `VS414 ~T0 @X0 -> 12 `i e@1024 ]
+"179
+[v _SetupPkt `VS381 ~T0 @X0 1 e@1072 ]
+"180
+[v _CtrlTrfData `Vuc ~T0 @X0 -> 32 `i e@1104 ]
+"281
+[v _USBDeviceInit `(v ~T0 @X0 1 ef ]
+"282
+{
+[e :U _USBDeviceInit ]
+[f ]
+"283
+[v _i `uc ~T0 @X0 1 a ]
+"285
+{
+[e = . . _PIE2bits 0 5 -> -> 0 `i `uc ]
+}
+"292
+{
+[e = _UEIR -> -> 0 `i `uc ]
+}
+"295
+{
+[e = _UIR -> -> 0 `i `uc ]
+}
+"298
+[e = _UEP0 -> -> 0 `i `uc ]
+"300
+[e ( _memset (3 , , -> &U _UEP1 `*v -> 0 `i -> -> 2 `i `ui ]
+"302
+{
+[e = _UCFG -> | | | -> 16 `i -> 0 `i -> 4 `i -> 2 `i `uc ]
+[e = _UEIE -> -> 159 `i `uc ]
+[e = _UIE -> | | -> 57 `i -> 64 `i -> 2 `i `uc ]
+}
+"311
+{
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `ui / -> # _BDT `ui -> # `S414 `ui 439  ]
+[e $U 440  ]
+[e :U 439 ]
+"312
+{
+"313
+[e = . *U + &U _BDT * -> _i `ux -> -> # *U &U _BDT `ui `ux 2 -> -> -> 0 `i `l `ul ]
+"314
+}
+"311
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `ui / -> # _BDT `ui -> # `S414 `ui 439  ]
+[e :U 440 ]
+"314
+}
+"317
+[e = . . _UCONbits 0 6 -> -> 1 `i `uc ]
+"320
+[e = _UADDR -> -> 0 `i `uc ]
+"323
+[e = . . _UCONbits 0 4 -> -> 0 `i `uc ]
+"326
+[e = . . _UCONbits 0 6 -> -> 0 `i `uc ]
+"329
+[e :U 444 ]
+"330
+{
+"331
+[e =& _UIR -> -> 247 `i `Vuc ]
+"333
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 1 -> -> 0 `i `uc ]
+"334
+[e = . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 1 1 -> -> 0 `i `uc ]
+"335
+[e = . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 2 0 -> -> 0 `i `us ]
+"336
+}
+[e $ == -> . . _UIRbits 0 3 `i -> 1 `i 444  ]
+[e :U 443 ]
+"340
+[e = _USBStatusStageEnabledFlag1 -> -> 1 `i `a ]
+"341
+[e = _USBStatusStageEnabledFlag2 -> -> 1 `i `a ]
+"343
+[e = _USBDeferINDataStagePackets -> -> 0 `i `a ]
+"344
+[e = _USBDeferOUTDataStagePackets -> -> 0 `i `a ]
+"345
+[e = _USBBusIsSuspended -> -> 0 `i `a ]
+"349
+{
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> -> + -> -> 2 `i `ui -> 1 `ui `uc `i 445  ]
+[e $U 446  ]
+[e :U 445 ]
+"350
+{
+"351
+[e = *U + &U _pBDTEntryIn * -> _i `ux -> -> # *U &U _pBDTEntryIn `ui `ux -> -> 0 `ui `*VS414 ]
+"352
+[e = *U + &U _pBDTEntryOut * -> _i `ux -> -> # *U &U _pBDTEntryOut `ui `ux -> -> 0 `ui `*VS414 ]
+"353
+[e = . *U + &U _ep_data_in * -> _i `ux -> -> # *U &U _ep_data_in `ui `ux 1 -> -> 0 `ui `uc ]
+"354
+[e = . *U + &U _ep_data_out * -> _i `ux -> -> # *U &U _ep_data_out `ui `ux 1 -> -> 0 `ui `uc ]
+"355
+}
+"349
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> -> + -> -> 2 `i `ui -> 1 `ui `uc `i 445  ]
+[e :U 446 ]
+"355
+}
+"358
+[e = *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux &U *U + &U _BDT * -> -> -> 2 `i `ui `ux -> -> # *U &U _BDT `ui `ux ]
+"360
+[e = _UEP0 -> | -> 6 `i -> 16 `i `uc ]
+"362
+[e = . . *U + &U _BDT * -> -> -> 0 `i `ui `ux -> -> # *U &U _BDT `ui `ux 1 2 -> &U _SetupPkt `us ]
+"363
+[e = . . *U + &U _BDT * -> -> -> 0 `i `ui `ux -> -> # *U &U _BDT `ui `ux 0 1 -> -> 32 `i `uc ]
+"364
+[e = . . . *U + &U _BDT * -> -> -> 0 `i `ui `ux -> -> # *U &U _BDT `ui `ux 0 0 0 -> | -> 0 `i -> 4 `i `uc ]
+"365
+[e =| . . . *U + &U _BDT * -> -> -> 0 `i `ui `ux -> -> # *U &U _BDT `ui `ux 0 0 0 -> -> 128 `i `Vuc ]
+"368
+[e = _USBActiveConfiguration -> -> 0 `i `uc ]
+"370
+[e = _USB1msTickCount -> -> -> 0 `i `l `ul ]
+"371
+[e = _USBTicksSinceSuspendEnd -> -> 0 `i `uc ]
+"374
+[e = _USBDeviceState . `E3643 0 ]
+"375
+[e :UE 438 ]
+}
+"481
+[v _USBDeviceTasks `(v ~T0 @X0 1 ef ]
+"482
+{
+[e :U _USBDeviceTasks ]
+[f ]
+"483
+[v _i `uc ~T0 @X0 1 a ]
+"594
+[e $ ! == -> _USBDeviceState `ui -> . `E3643 1 `ui 449  ]
+"595
+{
+"605
+[e $ ! ! != -> . . _UCONbits 0 5 `i -> 0 `i 450  ]
+"606
+{
+"612
+{
+[e = _UIR -> -> 0 `i `uc ]
+}
+"618
+[e = . . _UIEbits 0 0 -> -> 1 `i `uc ]
+"619
+[e = . . _UIEbits 0 4 -> -> 1 `i `uc ]
+"620
+[e = _USBDeviceState . `E3643 2 ]
+"623
+}
+[e :U 450 ]
+"624
+}
+[e :U 449 ]
+"640
+[e $ ! && != -> . . _UIRbits 0 2 `i -> 0 `i != -> . . _UIEbits 0 2 `i -> 0 `i 451  ]
+"641
+{
+"642
+[e =& _UIR -> -> 251 `i `Vuc ]
+"646
+[e ( _USBWakeFromSuspend ..  ]
+"648
+}
+[e :U 451 ]
+"653
+[e $ ! == -> . . _UCONbits 0 1 `i -> 1 `i 452  ]
+"654
+{
+"655
+{
+[e = . . _PIR2bits 0 5 -> -> 0 `i `uc ]
+}
+"656
+[e $UE 448  ]
+"657
+}
+[e :U 452 ]
+"669
+[e $ ! && != -> . . _UIRbits 0 0 `i -> 0 `i != -> . . _UIEbits 0 0 `i -> 0 `i 453  ]
+"670
+{
+"671
+[e ( _USBDeviceInit ..  ]
+"675
+{
+[e = . . _PIE2bits 0 5 -> -> 1 `i `uc ]
+}
+"677
+[e = _USBDeviceState . `E3643 3 ]
+"687
+[e =& _UIR -> -> 254 `i `Vuc ]
+"688
+}
+[e :U 453 ]
+"693
+[e $ ! && != -> . . _UIRbits 0 4 `i -> 0 `i != -> . . _UIEbits 0 4 `i -> 0 `i 454  ]
+"694
+{
+"700
+[e ( _USBSuspend ..  ]
+"702
+}
+[e :U 454 ]
+"714
+[e $ ! != -> . . _UIRbits 0 6 `i -> 0 `i 455  ]
+"715
+{
+"717
+[e $ ! != -> . . _UIEbits 0 6 `i -> 0 `i 456  ]
+"718
+{
+"719
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3392 17 `E3392 -> -> 0 `i `*v -> -> 1 `i `us ]
+"720
+}
+[e :U 456 ]
+"721
+[e =& _UIR -> -> 191 `i `Vuc ]
+"724
+[e ( _USBIncrement1msInternalTimers ..  ]
+"741
+[e $ ! != -> _USBStatusStageTimeoutCounter `ui -> 0 `ui 457  ]
+"742
+{
+"743
+[e -- _USBStatusStageTimeoutCounter -> -> 1 `i `Vuc ]
+"744
+}
+[e :U 457 ]
+"750
+[e $ ! == -> _USBStatusStageTimeoutCounter `i -> 0 `i 458  ]
+"751
+{
+"752
+[e ( _USBCtrlEPAllowStatusStage ..  ]
+"753
+}
+[e :U 458 ]
+"755
+}
+[e :U 455 ]
+"757
+[e $ ! && != -> . . _UIRbits 0 5 `i -> 0 `i != -> . . _UIEbits 0 5 `i -> 0 `i 459  ]
+"758
+{
+"759
+[e ( _USBStallHandler ..  ]
+"760
+}
+[e :U 459 ]
+"762
+[e $ ! && != -> . . _UIRbits 0 1 `i -> 0 `i != -> . . _UIEbits 0 1 `i -> 0 `i 460  ]
+"763
+{
+"764
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3392 35 `E3392 -> -> 0 `i `*v -> -> 1 `i `us ]
+"765
+{
+[e = _UEIR -> -> 0 `i `uc ]
+}
+"773
+}
+[e :U 460 ]
+"780
+[e $ ! < -> _USBDeviceState `ui -> . `E3643 3 `ui 461  ]
+"781
+{
+"782
+{
+[e = . . _PIR2bits 0 5 -> -> 0 `i `uc ]
+}
+"783
+[e $UE 448  ]
+"784
+}
+[e :U 461 ]
+"789
+[e $ ! != -> . . _UIEbits 0 3 `i -> 0 `i 462  ]
+"790
+{
+"791
+{
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `ui -> 4 `ui 463  ]
+[e $U 464  ]
+[e :U 463 ]
+"792
+{
+"793
+[e $ ! != -> . . _UIRbits 0 3 `i -> 0 `i 466  ]
+"794
+{
+"796
+[e = . _USTATcopy 1 _USTAT ]
+"797
+[e = _endpoint_number . . _USTATcopy 0 3 ]
+"799
+[e =& _UIR -> -> 247 `i `Vuc ]
+"804
+[e $ ! == -> . . _USTATcopy 0 2 `i -> 0 `i 467  ]
+"805
+{
+"806
+[e =^ . . *U + &U _ep_data_out * -> _endpoint_number `ux -> -> # *U &U _ep_data_out `ui `ux 0 0 -> -> 1 `i `Vuc ]
+"807
+}
+[e $U 468  ]
+"808
+[e :U 467 ]
+"809
+{
+"810
+[e =^ . . *U + &U _ep_data_in * -> _endpoint_number `ux -> -> # *U &U _ep_data_in `ui `ux 0 0 -> -> 1 `i `Vuc ]
+"811
+}
+[e :U 468 ]
+"816
+[e $ ! == -> _endpoint_number `i -> 0 `i 469  ]
+"817
+{
+"818
+[e ( _USBCtrlEPService ..  ]
+"819
+}
+[e $U 470  ]
+"820
+[e :U 469 ]
+"821
+{
+"822
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3392 16 `E3392 -> &U . _USTATcopy 1 `*v -> -> 0 `i `us ]
+"823
+}
+[e :U 470 ]
+"824
+}
+[e $U 471  ]
+"825
+[e :U 466 ]
+"826
+{
+"827
+[e $U 464  ]
+"828
+}
+[e :U 471 ]
+"829
+}
+"791
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `ui -> 4 `ui 463  ]
+[e :U 464 ]
+"829
+}
+"830
+}
+[e :U 462 ]
+"832
+{
+[e = . . _PIR2bits 0 5 -> -> 0 `i `uc ]
+}
+"833
+[e :UE 448 ]
+}
+"884
+[v _USBEnableEndpoint `(v ~T0 @X0 1 ef2`uc`uc ]
+"885
+{
+[e :U _USBEnableEndpoint ]
+"884
+[v _ep `uc ~T0 @X0 1 r1 ]
+[v _options `uc ~T0 @X0 1 r2 ]
+"885
+[f ]
+"886
+[v _p `*uc ~T0 @X0 1 a ]
+"890
+[e $ ! != & -> _options `i -> 4 `i -> 0 `i 473  ]
+"891
+{
+"892
+[e ( _USBConfigureEndpoint (2 , _ep -> -> 0 `i `uc ]
+"893
+}
+[e :U 473 ]
+"894
+[e $ ! != & -> _options `i -> 2 `i -> 0 `i 474  ]
+"895
+{
+"896
+[e ( _USBConfigureEndpoint (2 , _ep -> -> 1 `i `uc ]
+"897
+}
+[e :U 474 ]
+"905
+[e = _p + &U _UEP0 * -> -> _ep `i `x -> -> # *U &U _UEP0 `i `x ]
+"907
+[e = *U _p _options ]
+"908
+[e :UE 472 ]
+}
+"1001
+[v _USBTransferOnePacket `(*v ~T0 @X0 1 ef4`uc`uc`*uc`uc ]
+"1002
+{
+[e :U _USBTransferOnePacket ]
+"1001
+[v _ep `uc ~T0 @X0 1 r1 ]
+[v _dir `uc ~T0 @X0 1 r2 ]
+[v _data `*uc ~T0 @X0 1 r3 ]
+[v _len `uc ~T0 @X0 1 r4 ]
+"1002
+[f ]
+"1003
+[v _handle `*VS414 ~T0 @X0 1 a ]
+"1006
+[e $ ! != -> _dir `i -> 0 `i 476  ]
+"1007
+{
+"1009
+[e = _handle *U + &U _pBDTEntryIn * -> _ep `ux -> -> # *U &U _pBDTEntryIn `ui `ux ]
+"1010
+}
+[e $U 477  ]
+"1011
+[e :U 476 ]
+"1012
+{
+"1014
+[e = _handle *U + &U _pBDTEntryOut * -> _ep `ux -> -> # *U &U _pBDTEntryOut `ui `ux ]
+"1015
+}
+[e :U 477 ]
+"1019
+[e $ ! == _handle -> -> 0 `i `*VS414 478  ]
+"1020
+{
+"1021
+[e ) -> -> 0 `i `*v ]
+[e $UE 475  ]
+"1022
+}
+[e :U 478 ]
+"1035
+[e = . . *U _handle 1 2 -> _data `us ]
+"1036
+[e = . . *U _handle 0 1 _len ]
+"1037
+[e =& . . . *U _handle 0 0 0 -> -> 64 `i `Vuc ]
+"1038
+[e =| . . . *U _handle 0 0 0 -> & -> 8 `i -> 8 `i `Vuc ]
+"1039
+[e =| . . . *U _handle 0 0 0 -> -> 128 `i `Vuc ]
+"1042
+[e $ ! != -> _dir `i -> 0 `i 479  ]
+"1043
+{
+"1045
+[e = *U + &U _pBDTEntryIn * -> _ep `ux -> -> # *U &U _pBDTEntryIn `ui `ux -> -> ^ -> -> *U + &U _pBDTEntryIn * -> _ep `ux -> -> # *U &U _pBDTEntryIn `ui `ux `us `ui -> -> 4 `i `ui `*S414 `*VS414 ]
+"1046
+}
+[e $U 480  ]
+"1047
+[e :U 479 ]
+"1048
+{
+"1050
+[e = *U + &U _pBDTEntryOut * -> _ep `ux -> -> # *U &U _pBDTEntryOut `ui `ux -> -> ^ -> -> *U + &U _pBDTEntryOut * -> _ep `ux -> -> # *U &U _pBDTEntryOut `ui `ux `us `ui -> -> 4 `i `ui `*S414 `*VS414 ]
+"1051
+}
+[e :U 480 ]
+"1052
+[e ) -> _handle `*v ]
+[e $UE 475  ]
+"1053
+[e :UE 475 ]
+}
+"1079
+[v _USBStallEndpoint `(v ~T0 @X0 1 ef2`uc`uc ]
+"1080
+{
+[e :U _USBStallEndpoint ]
+"1079
+[v _ep `uc ~T0 @X0 1 r1 ]
+[v _dir `uc ~T0 @X0 1 r2 ]
+"1080
+[f ]
+"1081
+[v _p `*S414 ~T0 @X0 1 a ]
+"1083
+[e $ ! == -> _ep `i -> 0 `i 482  ]
+"1084
+{
+"1088
+[e = . . *U _pBDTEntryEP0OutNext 0 1 -> -> 32 `i `uc ]
+"1089
+[e = . . *U _pBDTEntryEP0OutNext 1 2 -> &U _SetupPkt `us ]
+"1090
+[e = . . . *U _pBDTEntryEP0OutNext 0 0 0 -> | | -> 0 `i & -> 8 `i -> 8 `i -> 4 `i `uc ]
+"1091
+[e =| . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 128 `i `Vuc ]
+"1092
+[e = . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 4 `i `uc ]
+"1093
+[e =| . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 128 `i `Vuc ]
+"1095
+}
+[e $U 483  ]
+"1096
+[e :U 482 ]
+"1097
+{
+"1098
+[e = _p &U *U + &U _BDT * -> -> + + * -> 4 `i -> _ep `i * -> 2 `i -> _dir `i -> 0 `i `ui `ux -> -> # *U &U _BDT `ui `ux ]
+"1099
+[e =| . . . *U _p 0 0 0 -> -> 4 `i `uc ]
+"1100
+[e =| . . . *U _p 0 0 0 -> -> 128 `i `uc ]
+"1105
+[e = _p &U *U + &U _BDT * -> -> + + * -> 4 `i -> _ep `i * -> 2 `i -> _dir `i -> 1 `i `ui `ux -> -> # *U &U _BDT `ui `ux ]
+"1106
+[e =| . . . *U _p 0 0 0 -> -> 4 `i `uc ]
+"1107
+[e =| . . . *U _p 0 0 0 -> -> 128 `i `uc ]
+"1109
+}
+[e :U 483 ]
+"1110
+[e :UE 481 ]
+}
+"1135
+[v _USBCancelIO `(v ~T0 @X0 1 ef1`uc ]
+"1136
+{
+[e :U _USBCancelIO ]
+"1135
+[v _endpoint `uc ~T0 @X0 1 r1 ]
+"1136
+[f ]
+"1137
+[e $ ! == -> . . _UCONbits 0 4 `i -> 1 `i 485  ]
+"1138
+{
+"1141
+[e =& . *U *U + &U _pBDTEntryIn * -> _endpoint `ux -> -> # *U &U _pBDTEntryIn `ui `ux 2 -> -> 64 `i `Vul ]
+"1142
+[e =^ . *U *U + &U _pBDTEntryIn * -> _endpoint `ux -> -> # *U &U _pBDTEntryIn `ui `ux 2 -> -> 64 `i `Vul ]
+"1149
+[e = *U + &U _pBDTEntryIn * -> _endpoint `ux -> -> # *U &U _pBDTEntryIn `ui `ux -> -> ^ -> -> *U + &U _pBDTEntryIn * -> _endpoint `ux -> -> # *U &U _pBDTEntryIn `ui `ux `us `ui -> -> 4 `i `ui `*S414 `*VS414 ]
+"1151
+[e =& . . . *U *U + &U _pBDTEntryIn * -> _endpoint `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 64 `i `Vuc ]
+"1152
+[e =^ . . . *U *U + &U _pBDTEntryIn * -> _endpoint `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 64 `i `Vuc ]
+"1154
+}
+[e :U 485 ]
+"1155
+[e :UE 484 ]
+}
+"1253
+[v _USBDeviceDetach `(v ~T0 @X0 1 ef ]
+"1254
+{
+[e :U _USBDeviceDetach ]
+[f ]
+"1261
+{
+"1263
+[e = _UCON -> -> 0 `i `uc ]
+"1266
+[e = _UIE -> -> 0 `i `uc ]
+"1269
+[e = _USBDeviceState . `E3643 0 ]
+"1297
+[e $UE 486  ]
+"1298
+}
+"1318
+[e :UE 486 ]
+}
+"1358
+[v _USBDeviceAttach `(v ~T0 @X0 1 ef ]
+"1359
+{
+[e :U _USBDeviceAttach ]
+[f ]
+"1361
+[e $ ! == -> _USBDeviceState `ui -> . `E3643 0 `ui 488  ]
+"1362
+{
+"1363
+[e $ ! == -> 1 `i -> 1 `i 489  ]
+"1364
+{
+"1366
+[e = _UCON -> -> 0 `i `uc ]
+"1369
+[e = _UIE -> -> 0 `i `uc ]
+"1373
+{
+[e = _UCFG -> | | | -> 16 `i -> 0 `i -> 4 `i -> 2 `i `uc ]
+[e = _UEIE -> -> 159 `i `uc ]
+[e = _UIE -> | | -> 57 `i -> 64 `i -> 2 `i `uc ]
+}
+"1375
+{
+[e = . . _IPR2bits 0 5 -> -> 1 `i `uc ]
+[e = . . _PIE2bits 0 5 -> -> 1 `i `uc ]
+}
+"1378
+[e $U 490  ]
+[e :U 491 ]
+{
+[e = . . _UCONbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 490 ]
+[e $ ! != -> . . _UCONbits 0 3 `i -> 0 `i 491  ]
+[e :U 492 ]
+"1381
+[e = _USBDeviceState . `E3643 1 ]
+"1386
+}
+[e :U 489 ]
+"1387
+}
+[e :U 488 ]
+"1388
+[e :UE 487 ]
+}
+"1422
+[v _USBCtrlEPAllowStatusStage `(v ~T0 @X0 1 ef ]
+"1423
+{
+[e :U _USBCtrlEPAllowStatusStage ]
+[f ]
+"1429
+[e $ ! == -> _USBStatusStageEnabledFlag1 `i -> 0 `i 494  ]
+"1430
+{
+"1431
+[e = _USBStatusStageEnabledFlag1 -> -> 1 `i `a ]
+"1432
+[e $ ! == -> _USBStatusStageEnabledFlag2 `i -> 0 `i 495  ]
+"1433
+{
+"1434
+[e = _USBStatusStageEnabledFlag2 -> -> 1 `i `a ]
+"1438
+[e $ ! == -> _controlTransferState `i -> 2 `i 496  ]
+"1439
+{
+"1440
+[e = . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 1 -> -> 0 `i `uc ]
+"1441
+[e = . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> | -> 64 `i & -> 8 `i -> 8 `i `uc ]
+"1442
+[e =| . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 128 `i `Vuc ]
+"1443
+}
+[e $U 497  ]
+"1444
+[e :U 496 ]
+[e $ ! == -> _controlTransferState `i -> 1 `i 498  ]
+"1445
+{
+"1446
+[e = _BothEP0OutUOWNsSet -> -> 0 `i `a ]
+"1451
+[e = . . *U _pBDTEntryEP0OutCurrent 0 1 -> -> 32 `i `uc ]
+"1452
+[e = . . *U _pBDTEntryEP0OutCurrent 1 2 -> &U _SetupPkt `us ]
+"1453
+[e = . . . *U _pBDTEntryEP0OutCurrent 0 0 0 -> -> 4 `i `uc ]
+"1454
+[e =| . . . *U _pBDTEntryEP0OutCurrent 0 0 0 -> -> 128 `i `Vuc ]
+"1455
+[e = _BothEP0OutUOWNsSet -> -> 1 `i `a ]
+"1459
+[e = . . *U _pBDTEntryEP0OutNext 0 1 -> -> 32 `i `uc ]
+"1460
+[e = . . *U _pBDTEntryEP0OutNext 1 2 -> &U _SetupPkt `us ]
+"1461
+[e = . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 128 `i `uc ]
+"1462
+}
+[e :U 498 ]
+[e :U 497 ]
+"1463
+}
+[e :U 495 ]
+"1464
+}
+[e :U 494 ]
+"1465
+[e :UE 493 ]
+}
+"1494
+[v _USBCtrlEPAllowDataStage `(v ~T0 @X0 1 ef ]
+"1495
+{
+[e :U _USBCtrlEPAllowDataStage ]
+[f ]
+"1496
+[e = _USBDeferINDataStagePackets -> -> 0 `i `a ]
+"1497
+[e = _USBDeferOUTDataStagePackets -> -> 0 `i `a ]
+"1499
+[e $ ! == -> _controlTransferState `i -> 2 `i 500  ]
+"1500
+{
+"1502
+[e = . . *U _pBDTEntryEP0OutNext 0 1 -> -> 32 `i `uc ]
+"1503
+[e = . . *U _pBDTEntryEP0OutNext 1 2 -> &U _CtrlTrfData `us ]
+"1504
+[e = . . . *U _pBDTEntryEP0OutNext 0 0 0 -> | -> 64 `i & -> 8 `i -> 8 `i `uc ]
+"1505
+[e =| . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 128 `i `Vuc ]
+"1506
+}
+[e $U 501  ]
+"1507
+[e :U 500 ]
+"1508
+{
+"1511
+[e $ ! < -> . . _SetupPkt 0 4 `ui -> . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 0 `ui 502  ]
+"1512
+{
+"1513
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 0 . . _SetupPkt 0 4 ]
+"1514
+}
+[e :U 502 ]
+"1515
+[e ( _USBCtrlTrfTxService ..  ]
+"1520
+[e = . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 1 2 -> &U _CtrlTrfData `us ]
+"1521
+[e = . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> | -> 64 `i & -> 8 `i -> 8 `i `uc ]
+"1522
+[e =| . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 128 `i `Vuc ]
+"1523
+}
+[e :U 501 ]
+"1524
+[e :UE 499 ]
+}
+"1549
+[v _USBConfigureEndpoint `(v ~T0 @X0 1 sf2`uc`uc ]
+"1550
+{
+[e :U _USBConfigureEndpoint ]
+"1549
+[v _EPNum `uc ~T0 @X0 1 r1 ]
+[v _direction `uc ~T0 @X0 1 r2 ]
+"1550
+[f ]
+"1551
+[v _handle `*VS414 ~T0 @X0 1 a ]
+"1555
+[e = _handle &U *U + &U _BDT * -> -> -> 0 `i `ui `ux -> -> # *U &U _BDT `ui `ux ]
+"1556
+[e =+ _handle * -> + -> + * -> 4 `i -> _EPNum `i * -> 2 `i -> _direction `i `ui -> 0 `ui `ux -> -> # *U _handle `ui `ux ]
+"1558
+[e = . . . . *U _handle 0 0 1 7 -> -> 0 `i `uc ]
+"1563
+[e $ ! == -> _direction `i -> 0 `i 504  ]
+"1564
+{
+"1565
+[e = *U + &U _pBDTEntryOut * -> _EPNum `ux -> -> # *U &U _pBDTEntryOut `ui `ux _handle ]
+"1566
+}
+[e $U 505  ]
+"1567
+[e :U 504 ]
+"1568
+{
+"1569
+[e = *U + &U _pBDTEntryIn * -> _EPNum `ux -> -> # *U &U _pBDTEntryIn `ui `ux _handle ]
+"1570
+}
+[e :U 505 ]
+"1573
+[e = . . . . *U _handle 0 0 1 6 -> -> 0 `i `uc ]
+"1574
+[e = . . . . *U + _handle * -> -> 1 `i `x -> -> # *U _handle `i `x 0 0 1 6 -> -> 1 `i `uc ]
+"1591
+[e :UE 503 ]
+}
+"1622
+[v _USBCtrlEPServiceComplete `(v ~T0 @X0 1 sf ]
+"1623
+{
+[e :U _USBCtrlEPServiceComplete ]
+[f ]
+"1628
+[e = . . _UCONbits 0 4 -> -> 0 `i `uc ]
+"1634
+[e $ ! == -> . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 `i -> 0 `i 507  ]
+"1635
+{
+"1636
+[e $ ! == -> . . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 1 0 1 `i -> 1 `i 508  ]
+"1637
+{
+"1638
+[e = _controlTransferState -> -> 2 `i `uc ]
+"1649
+[e $ ! == -> _USBDeferOUTDataStagePackets `i -> 0 `i 509  ]
+"1650
+{
+"1651
+[e ( _USBCtrlEPAllowDataStage ..  ]
+"1652
+}
+[e :U 509 ]
+"1656
+[e = _USBStatusStageEnabledFlag2 -> -> 0 `i `a ]
+"1657
+[e = _USBStatusStageEnabledFlag1 -> -> 0 `i `a ]
+"1658
+}
+[e $U 510  ]
+"1659
+[e :U 508 ]
+"1660
+{
+"1665
+[e = . . *U _pBDTEntryEP0OutNext 0 1 -> -> 32 `i `uc ]
+"1666
+[e = . . *U _pBDTEntryEP0OutNext 1 2 -> &U _SetupPkt `us ]
+"1667
+[e = . . . *U _pBDTEntryEP0OutNext 0 0 0 -> | | -> 0 `i & -> 8 `i -> 8 `i -> 4 `i `uc ]
+"1668
+[e =| . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 128 `i `Vuc ]
+"1669
+[e = . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 4 `i `uc ]
+"1670
+[e =| . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 128 `i `Vuc ]
+"1671
+}
+[e :U 510 ]
+"1672
+}
+[e $U 511  ]
+"1673
+[e :U 507 ]
+"1674
+{
+"1675
+[e $ ! == -> . . _SetupPkt 2 2 `i >> -> 128 `i -> 7 `i 512  ]
+"1676
+{
+"1677
+[e = _controlTransferState -> -> 1 `i `uc ]
+"1691
+[e $ ! == -> _USBDeferINDataStagePackets `i -> 0 `i 513  ]
+"1692
+{
+"1693
+[e ( _USBCtrlEPAllowDataStage ..  ]
+"1694
+}
+[e :U 513 ]
+"1716
+[e = _USBStatusStageEnabledFlag2 -> -> 0 `i `a ]
+"1717
+[e = _USBStatusStageEnabledFlag1 -> -> 0 `i `a ]
+"1718
+[e $ ! == -> _USBDeferStatusStagePacket `i -> 0 `i 514  ]
+"1719
+{
+"1720
+[e ( _USBCtrlEPAllowStatusStage ..  ]
+"1721
+}
+[e :U 514 ]
+"1722
+}
+[e $U 515  ]
+"1723
+[e :U 512 ]
+"1724
+{
+"1735
+[e = _controlTransferState -> -> 2 `i `uc ]
+"1738
+[e = . . *U _pBDTEntryEP0OutNext 0 1 -> -> 32 `i `uc ]
+"1739
+[e = . . *U _pBDTEntryEP0OutNext 1 2 -> &U _SetupPkt `us ]
+"1740
+[e = . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 4 `i `uc ]
+"1741
+[e =| . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 128 `i `Vuc ]
+"1744
+[e = _USBStatusStageEnabledFlag2 -> -> 0 `i `a ]
+"1745
+[e = _USBStatusStageEnabledFlag1 -> -> 0 `i `a ]
+"1746
+[e $ ! == -> _USBDeferStatusStagePacket `i -> 0 `i 516  ]
+"1747
+{
+"1748
+[e ( _USBCtrlEPAllowStatusStage ..  ]
+"1749
+}
+[e :U 516 ]
+"1750
+}
+[e :U 515 ]
+"1752
+}
+[e :U 511 ]
+"1754
+[e :UE 506 ]
+}
+"1777
+[v _USBCtrlTrfTxService `(v ~T0 @X0 1 sf ]
+"1778
+{
+[e :U _USBCtrlTrfTxService ]
+[f ]
+"1779
+[v _byteToSend `uc ~T0 @X0 1 a ]
+"1783
+[e = _byteToSend -> -> 32 `i `uc ]
+"1784
+[e $ ! < -> . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 0 `ui -> -> -> 32 `i `uc `ui 518  ]
+"1785
+{
+"1786
+[e = _byteToSend -> . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 0 `uc ]
+"1793
+[e $ ! == -> _shortPacketStatus `i -> 0 `i 519  ]
+"1794
+{
+"1795
+[e = _shortPacketStatus -> -> 1 `i `uc ]
+"1796
+}
+[e $U 520  ]
+"1797
+[e :U 519 ]
+[e $ ! == -> _shortPacketStatus `i -> 1 `i 521  ]
+"1798
+{
+"1799
+[e = _shortPacketStatus -> -> 2 `i `uc ]
+"1800
+}
+[e :U 521 ]
+[e :U 520 ]
+"1801
+}
+[e :U 518 ]
+"1805
+[e =- . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 0 -> _byteToSend `Vus ]
+"1810
+[e = . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 1 _byteToSend ]
+"1814
+[e = _pDst &U _CtrlTrfData ]
+"1815
+[e $ ! == -> . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 0 `i -> 0 `i 522  ]
+"1816
+{
+"1817
+[e $U 523  ]
+[e :U 524 ]
+"1818
+{
+"1819
+[e = *U ++ _pDst * -> -> 1 `i `x -> -> # *U _pDst `i `x *U ++ . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 * -> -> 1 `i `x -> -> # *U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 `i `x ]
+"1820
+[e -- _byteToSend -> -> 1 `i `uc ]
+"1821
+}
+[e :U 523 ]
+"1817
+[e $ != -> _byteToSend `i -> 0 `i 524  ]
+[e :U 525 ]
+"1822
+}
+[e $U 526  ]
+"1823
+[e :U 522 ]
+"1824
+{
+"1825
+[e $U 527  ]
+[e :U 528 ]
+"1826
+{
+"1827
+[e = *U ++ _pDst * -> -> 1 `i `x -> -> # *U _pDst `i `x *U ++ . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 0 * -> -> 1 `i `x -> -> # *U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 0 `i `x ]
+"1828
+[e -- _byteToSend -> -> 1 `i `uc ]
+"1829
+}
+[e :U 527 ]
+"1825
+[e $ != -> _byteToSend `i -> 0 `i 528  ]
+[e :U 529 ]
+"1830
+}
+[e :U 526 ]
+"1831
+[e :UE 517 ]
+}
+"1858
+[v _USBCtrlTrfRxService `(v ~T0 @X0 1 sf ]
+"1859
+{
+[e :U _USBCtrlTrfRxService ]
+[f ]
+"1860
+[v _byteToRead `uc ~T0 @X0 1 a ]
+"1861
+[v _i `uc ~T0 @X0 1 a ]
+"1865
+[e = _byteToRead . . *U _pBDTEntryEP0OutCurrent 0 1 ]
+"1871
+[e $ ! > -> _byteToRead `ui -> . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 2 0 `ui 531  ]
+"1872
+{
+"1873
+[e = _byteToRead -> . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 2 0 `uc ]
+"1874
+}
+[e :U 531 ]
+"1876
+[e =- . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 2 0 -> _byteToRead `Vus ]
+"1880
+{
+[e = _i -> -> 0 `i `uc ]
+[e $U 535  ]
+[e :U 532 ]
+"1881
+{
+"1882
+[e = *U ++ . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 0 0 * -> -> 1 `i `x -> -> # *U . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 0 0 `i `x *U + &U _CtrlTrfData * -> _i `ux -> -> # *U &U _CtrlTrfData `ui `ux ]
+"1883
+}
+"1880
+[e ++ _i -> -> 1 `i `uc ]
+[e :U 535 ]
+[e $ < -> _i `i -> _byteToRead `i 532  ]
+[e :U 533 ]
+"1883
+}
+"1887
+[e $ ! > -> . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 2 0 `ui -> -> 0 `i `ui 536  ]
+"1888
+{
+"1889
+[e = . . *U _pBDTEntryEP0OutNext 0 1 -> -> 32 `i `uc ]
+"1890
+[e = . . *U _pBDTEntryEP0OutNext 1 2 -> &U _CtrlTrfData `us ]
+"1891
+[e $ ! == -> . . . . *U _pBDTEntryEP0OutCurrent 0 0 1 6 `i -> 0 `i 537  ]
+"1892
+{
+"1893
+[e = . . . *U _pBDTEntryEP0OutNext 0 0 0 -> | -> 64 `i & -> 8 `i -> 8 `i `uc ]
+"1894
+[e =| . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 128 `i `Vuc ]
+"1895
+}
+[e $U 538  ]
+"1896
+[e :U 537 ]
+"1897
+{
+"1898
+[e = . . . *U _pBDTEntryEP0OutNext 0 0 0 -> | -> 0 `i & -> 8 `i -> 8 `i `uc ]
+"1899
+[e =| . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 128 `i `Vuc ]
+"1900
+}
+[e :U 538 ]
+"1901
+}
+[e $U 539  ]
+"1902
+[e :U 536 ]
+"1903
+{
+"1907
+[e = . . *U _pBDTEntryEP0OutNext 0 1 -> -> 32 `i `uc ]
+"1908
+[e = . . *U _pBDTEntryEP0OutNext 1 2 -> &U _SetupPkt `us ]
+"1912
+[e = . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 4 `i `uc ]
+"1913
+[e =| . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 128 `i `Vuc ]
+"1920
+[e $ ! != . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 3 -> -> -> 0 `i `*v `*F4096 540  ]
+"1921
+{
+"1927
+[e ( *U . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 3 ..  ]
+"1932
+}
+[e :U 540 ]
+"1933
+[e = . . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 1 0 1 -> -> 0 `i `uc ]
+"1947
+[e $ ! == -> _USBDeferStatusStagePacket `i -> 0 `i 541  ]
+"1948
+{
+"1949
+[e ( _USBCtrlEPAllowStatusStage ..  ]
+"1950
+}
+[e :U 541 ]
+"1951
+}
+[e :U 539 ]
+"1953
+[e :UE 530 ]
+}
+"1925
+[p k ]
+"1926
+[p n 1088 ]
+"1928
+[p o ]
+"1974
+[v _USBStdSetCfgHandler `(v ~T0 @X0 1 sf ]
+"1975
+{
+[e :U _USBStdSetCfgHandler ]
+[f ]
+"1976
+[v _i `uc ~T0 @X0 1 a ]
+"1979
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"1982
+[e ( _memset (3 , , -> &U _UEP1 `*v -> 0 `i -> -> 2 `i `ui ]
+"1985
+[e ( _memset (3 , , -> &U *U + &U _BDT * -> -> -> 0 `i `ui `ux -> -> # *U &U _BDT `ui `ux `*v -> 0 `i -> # _BDT `ui ]
+"1988
+[e = . . _UCONbits 0 6 -> -> 1 `i `uc ]
+"1993
+{
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> -> + -> -> 2 `i `ui -> 1 `ui `uc `i 543  ]
+[e $U 544  ]
+[e :U 543 ]
+"1994
+{
+"1995
+[e = . *U + &U _ep_data_in * -> _i `ux -> -> # *U &U _ep_data_in `ui `ux 1 -> -> 0 `ui `uc ]
+"1996
+[e = . *U + &U _ep_data_out * -> _i `ux -> -> # *U &U _ep_data_out `ui `ux 1 -> -> 0 `ui `uc ]
+"1997
+}
+"1993
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> -> + -> -> 2 `i `ui -> 1 `ui `uc `i 543  ]
+[e :U 544 ]
+"1997
+}
+"2000
+[e ( _memset (3 , , -> &U _USBAlternateInterface `*v -> 0 `i -> -> 2 `i `ui ]
+"2003
+[e = . . _UCONbits 0 6 -> -> 0 `i `uc ]
+"2005
+[e = *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux &U *U + &U _BDT * -> -> -> 2 `i `ui `ux -> -> # *U &U _BDT `ui `ux ]
+"2008
+[e = _pBDTEntryEP0OutCurrent &U *U + &U _BDT * -> -> -> 0 `i `ui `ux -> -> # *U &U _BDT `ui `ux ]
+"2009
+[e = _pBDTEntryEP0OutNext _pBDTEntryEP0OutCurrent ]
+"2012
+[e = _USBActiveConfiguration . . _SetupPkt 6 2 ]
+"2015
+[e $ ! == -> _USBActiveConfiguration `i -> 0 `i 546  ]
+"2016
+{
+"2018
+[e = _USBDeviceState . `E3643 5 ]
+"2019
+}
+[e $U 547  ]
+"2020
+[e :U 546 ]
+"2021
+{
+"2023
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3652 0 `E3392 -> &U _USBActiveConfiguration `*v -> -> 1 `i `us ]
+"2028
+[e = _USBDeviceState . `E3643 6 ]
+"2029
+}
+[e :U 547 ]
+"2030
+[e :UE 542 ]
+}
+"2049
+[v _USBStdGetDscHandler `(v ~T0 @X0 1 sf ]
+"2050
+{
+[e :U _USBStdGetDscHandler ]
+[f ]
+"2051
+[e $ ! == -> . . _SetupPkt 0 0 `i -> 128 `i 549  ]
+"2052
+{
+"2053
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 1 -> | | -> 0 `i -> 128 `i -> 64 `i `uc ]
+"2055
+[e $U 551  ]
+"2056
+{
+"2057
+[e :U 552 ]
+"2061
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 -> &U _device_dsc `*Cuc ]
+"2063
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 0 -> -> # `CS373 `ui `us ]
+"2064
+[e $U 550  ]
+"2065
+[e :U 553 ]
+"2069
+[e $ ! < -> . . _SetupPkt 4 2 `i -> 1 `i 554  ]
+"2070
+{
+"2074
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 *U + &U _USB_CD_Ptr * -> -> . . _SetupPkt 4 2 `i `x -> -> # *U &U _USB_CD_Ptr `i `x ]
+"2080
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 2 0 *U + . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 * -> -> 2 `i `x -> -> # *U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 `i `x ]
+"2081
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 2 1 *U + . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 * -> -> 3 `i `x -> -> # *U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 `i `x ]
+"2082
+}
+[e $U 555  ]
+"2083
+[e :U 554 ]
+"2084
+{
+"2085
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 1 -> -> 0 `i `uc ]
+"2086
+}
+[e :U 555 ]
+"2087
+[e $U 550  ]
+"2088
+[e :U 556 ]
+"2092
+[e $ ! < -> . . _SetupPkt 4 2 `i -> 3 `i 557  ]
+"2093
+{
+"2095
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 *U + &U _USB_SD_Ptr * -> -> . . _SetupPkt 4 2 `i `x -> -> # *U &U _USB_SD_Ptr `i `x ]
+"2097
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 0 -> *U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 1 `us ]
+"2098
+}
+[e $U 558  ]
+"2108
+[e :U 557 ]
+"2109
+{
+"2110
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 1 -> -> 0 `i `uc ]
+"2111
+}
+[e :U 558 ]
+"2112
+[e $U 550  ]
+"2113
+[e :U 559 ]
+"2114
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 1 -> -> 0 `i `uc ]
+"2115
+[e $U 550  ]
+"2116
+}
+[e $U 550  ]
+[e :U 551 ]
+"2055
+[e [\ . . _SetupPkt 4 3 , $ -> 1 `i 552
+ , $ -> 2 `i 553
+ , $ -> 3 `i 556
+ 559 ]
+[e :U 550 ]
+"2117
+}
+[e :U 549 ]
+"2118
+[e :UE 548 ]
+}
+"2135
+[v _USBStdGetStatusHandler `(v ~T0 @X0 1 sf ]
+"2136
+{
+[e :U _USBStdGetStatusHandler ]
+[f ]
+"2137
+[e = *U + &U _CtrlTrfData * -> -> -> 0 `i `ui `ux -> -> # *U &U _CtrlTrfData `ui `ux -> -> 0 `i `uc ]
+"2138
+[e = *U + &U _CtrlTrfData * -> -> -> 1 `i `ui `ux -> -> # *U &U _CtrlTrfData `ui `ux -> -> 0 `i `uc ]
+"2140
+[e $U 562  ]
+"2141
+{
+"2142
+[e :U 563 ]
+"2143
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"2148
+[e $ ! == -> 0 `i -> 1 `i 564  ]
+"2149
+{
+"2150
+[e =| *U + &U _CtrlTrfData * -> -> -> 0 `i `ui `ux -> -> # *U &U _CtrlTrfData `ui `ux -> -> 1 `i `uc ]
+"2151
+}
+[e :U 564 ]
+"2153
+[e $ ! == -> _RemoteWakeup `i -> 1 `i 565  ]
+"2154
+{
+"2155
+[e =| *U + &U _CtrlTrfData * -> -> -> 0 `i `ui `ux -> -> # *U &U _CtrlTrfData `ui `ux -> -> 2 `i `uc ]
+"2156
+}
+[e :U 565 ]
+"2157
+[e $U 561  ]
+"2158
+[e :U 566 ]
+"2159
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"2160
+[e $U 561  ]
+"2161
+[e :U 567 ]
+"2162
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"2166
+{
+"2167
+[v _p `*S414 ~T0 @X0 1 a ]
+"2169
+[e $ ! == -> . . _SetupPkt 9 6 `i -> 0 `i 568  ]
+"2170
+{
+"2171
+[e = _p *U + &U _pBDTEntryOut * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _pBDTEntryOut `ui `ux ]
+"2172
+}
+[e $U 569  ]
+"2173
+[e :U 568 ]
+"2174
+{
+"2175
+[e = _p *U + &U _pBDTEntryIn * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _pBDTEntryIn `ui `ux ]
+"2176
+}
+[e :U 569 ]
+"2178
+[e $ ! && == -> . . . . *U _p 0 0 1 7 `i -> 1 `i == -> . . . . *U _p 0 0 1 2 `i -> 1 `i 570  ]
+"2179
+[e = *U + &U _CtrlTrfData * -> -> -> 0 `i `ui `ux -> -> # *U &U _CtrlTrfData `ui `ux -> -> 1 `i `uc ]
+[e :U 570 ]
+"2180
+[e $U 561  ]
+"2181
+}
+"2182
+}
+[e $U 561  ]
+[e :U 562 ]
+"2140
+[e [\ . . _SetupPkt 2 0 , $ -> 0 `i 563
+ , $ -> 1 `i 566
+ , $ -> 2 `i 567
+ 561 ]
+[e :U 561 ]
+"2184
+[e $ ! == -> . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 `i -> 1 `i 571  ]
+"2185
+{
+"2186
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 0 -> &U _CtrlTrfData `*uc ]
+"2187
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 0 -> -> 1 `i `uc ]
+"2188
+[e = *U + &U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 1 * -> -> -> 0 `i `ui `ux -> -> # *U &U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 1 `ui `ux -> -> 2 `i `uc ]
+"2189
+}
+[e :U 571 ]
+"2190
+[e :UE 560 ]
+}
+"2208
+[v _USBStallHandler `(v ~T0 @X0 1 sf ]
+"2209
+{
+[e :U _USBStallHandler ]
+[f ]
+"2220
+[e $ ! == -> . . _UEP0bits 0 0 `i -> 1 `i 573  ]
+"2221
+{
+"2223
+[e $ ! && == -> . . . *U _pBDTEntryEP0OutCurrent 0 0 0 `i -> 128 `i == -> . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 `i | -> 128 `i -> 4 `i 574  ]
+"2224
+{
+"2226
+[e = . . . *U _pBDTEntryEP0OutCurrent 0 0 0 -> | | -> 0 `i & -> 8 `i -> 8 `i -> 4 `i `uc ]
+"2227
+[e =| . . . *U _pBDTEntryEP0OutCurrent 0 0 0 -> -> 128 `i `Vuc ]
+"2228
+}
+[e :U 574 ]
+"2229
+[e = . . _UEP0bits 0 0 -> -> 0 `i `uc ]
+"2230
+}
+[e :U 573 ]
+"2232
+[e =& _UIR -> -> 223 `i `Vuc ]
+"2233
+[e :UE 572 ]
+}
+"2251
+[v _USBSuspend `(v ~T0 @X0 1 sf ]
+"2252
+{
+[e :U _USBSuspend ]
+[f ]
+"2276
+[e = . . _UIEbits 0 2 -> -> 1 `i `uc ]
+"2277
+[e =& _UIR -> -> 239 `i `Vuc ]
+"2280
+[e = . . _UCONbits 0 1 -> -> 1 `i `uc ]
+"2283
+[e = _USBBusIsSuspended -> -> 1 `i `a ]
+"2284
+[e = _USBTicksSinceSuspendEnd -> -> 0 `i `uc ]
+"2291
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3392 19 `E3392 -> -> 0 `i `*v -> -> 0 `i `us ]
+"2292
+[e :UE 575 ]
+}
+"2309
+[v _USBWakeFromSuspend `(v ~T0 @X0 1 sf ]
+"2310
+{
+[e :U _USBWakeFromSuspend ]
+[f ]
+"2311
+[e = _USBBusIsSuspended -> -> 0 `i `a ]
+"2317
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3392 18 `E3392 -> -> 0 `i `*v -> -> 0 `i `us ]
+"2324
+[e = . . _UCONbits 0 1 -> -> 0 `i `uc ]
+"2329
+[e = . . _UIEbits 0 2 -> -> 0 `i `uc ]
+"2347
+[e $U 577  ]
+[e :U 578 ]
+"2349
+{
+"2350
+[e =& _UIR -> -> 251 `i `Vuc ]
+"2351
+}
+[e :U 577 ]
+"2347
+[e $ != -> . . _UIRbits 0 2 `i -> 0 `i 578  ]
+[e :U 579 ]
+"2353
+[e = _USBTicksSinceSuspendEnd -> -> 0 `i `uc ]
+"2355
+[e :UE 576 ]
+}
+"2378
+[v _USBCtrlEPService `(v ~T0 @X0 1 sf ]
+"2379
+{
+[e :U _USBCtrlEPService ]
+[f ]
+"2384
+[e = _USBStatusStageTimeoutCounter -> -> 45 `i `uc ]
+"2388
+[e $ ! == & -> . _USTATcopy 1 `i ~ -> 2 `i -> 0 `i 581  ]
+"2389
+{
+"2392
+[e = _pBDTEntryEP0OutCurrent &U *U + &U _BDT * -> -> >> & -> . _USTATcopy 1 `i -> 126 `i -> 1 `i `ui `ux -> -> # *U &U _BDT `ui `ux ]
+"2400
+[e = _pBDTEntryEP0OutNext _pBDTEntryEP0OutCurrent ]
+"2402
+[e = _pBDTEntryEP0OutNext -> ^ -> -> _pBDTEntryEP0OutNext `us `ui -> -> 4 `i `ui `*VS414 ]
+"2405
+[e $ ! == -> . . . . *U _pBDTEntryEP0OutCurrent 0 0 3 1 `i -> 13 `i 582  ]
+"2406
+{
+"2411
+[e ( _memcpy (3 , , -> -> &U _SetupPkt `*uc `*v -> -> -> . . *U _pBDTEntryEP0OutCurrent 1 2 `*v `*uc `*Cv -> -> 8 `i `ui ]
+"2414
+[e ( _USBCtrlTrfSetupHandler ..  ]
+"2415
+}
+[e $U 583  ]
+"2416
+[e :U 582 ]
+"2417
+{
+"2419
+[e ( _USBCtrlTrfOutHandler ..  ]
+"2420
+}
+[e :U 583 ]
+"2421
+}
+[e $U 584  ]
+"2422
+[e :U 581 ]
+[e $ ! == & -> . _USTATcopy 1 `i ~ -> 2 `i -> 4 `i 585  ]
+"2423
+{
+"2426
+[e ( _USBCtrlTrfInHandler ..  ]
+"2427
+}
+[e :U 585 ]
+[e :U 584 ]
+"2429
+[e :UE 580 ]
+}
+"2471
+[v _USBCtrlTrfSetupHandler `(v ~T0 @X0 1 sf ]
+"2472
+{
+[e :U _USBCtrlTrfSetupHandler ]
+[f ]
+"2476
+[e = _shortPacketStatus -> -> 0 `i `uc ]
+"2477
+[e = _USBDeferStatusStagePacket -> -> 0 `i `a ]
+"2478
+[e = _USBDeferINDataStagePackets -> -> 0 `i `a ]
+"2479
+[e = _USBDeferOUTDataStagePackets -> -> 0 `i `a ]
+"2480
+[e = _BothEP0OutUOWNsSet -> -> 0 `i `a ]
+"2481
+[e = _controlTransferState -> -> 0 `i `uc ]
+"2490
+[e =& . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> ~ -> 128 `i `Vuc ]
+"2492
+[e = *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux -> ^ -> -> *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux `us `ui -> -> 4 `i `ui `*VS414 ]
+"2493
+[e =& . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> ~ -> 128 `i `Vuc ]
+"2494
+[e = *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux -> ^ -> -> *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux `us `ui -> -> 4 `i `ui `*VS414 ]
+"2495
+[e =& . . . *U _pBDTEntryEP0OutNext 0 0 0 -> ~ -> 128 `i `Vuc ]
+"2497
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 1 -> -> 0 `i `uc ]
+"2498
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 0 -> -> 0 `i `us ]
+"2499
+[e = . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 1 1 -> -> 0 `i `uc ]
+"2500
+[e = . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 2 0 -> -> 0 `i `us ]
+"2506
+[e ( _USBCheckStdRequest ..  ]
+"2507
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3652 2 `E3392 -> -> 0 `i `*v -> -> 0 `i `us ]
+"2520
+[e ( _USBCtrlEPServiceComplete ..  ]
+"2521
+[e :UE 586 ]
+}
+"2544
+[v _USBCtrlTrfOutHandler `(v ~T0 @X0 1 sf ]
+"2545
+{
+[e :U _USBCtrlTrfOutHandler ]
+[f ]
+"2546
+[e $ ! == -> _controlTransferState `i -> 2 `i 588  ]
+"2547
+{
+"2548
+[e ( _USBCtrlTrfRxService ..  ]
+"2549
+}
+[e $U 589  ]
+"2550
+[e :U 588 ]
+"2551
+{
+"2554
+[e = _controlTransferState -> -> 0 `i `uc ]
+"2561
+[e $ ! == -> _BothEP0OutUOWNsSet `i -> 0 `i 590  ]
+"2562
+{
+"2563
+[e = . . *U _pBDTEntryEP0OutNext 0 1 -> -> 32 `i `uc ]
+"2564
+[e = . . *U _pBDTEntryEP0OutNext 1 2 -> &U _SetupPkt `us ]
+"2565
+[e = . . . *U _pBDTEntryEP0OutNext 0 0 0 -> | | -> 0 `i & -> 8 `i -> 8 `i -> 4 `i `uc ]
+"2566
+[e =| . . . *U _pBDTEntryEP0OutNext 0 0 0 -> -> 128 `i `Vuc ]
+"2567
+}
+[e $U 591  ]
+"2568
+[e :U 590 ]
+"2569
+{
+"2570
+[e = _BothEP0OutUOWNsSet -> -> 0 `i `a ]
+"2571
+}
+[e :U 591 ]
+"2572
+}
+[e :U 589 ]
+"2573
+[e :UE 587 ]
+}
+"2598
+[v _USBCtrlTrfInHandler `(v ~T0 @X0 1 sf ]
+"2599
+{
+[e :U _USBCtrlTrfInHandler ]
+[f ]
+"2600
+[v _lastDTS `uc ~T0 @X0 1 a ]
+"2602
+[e = _lastDTS . . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 1 6 ]
+"2605
+[e = *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux -> ^ -> -> *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux `us `ui -> -> 4 `i `ui `*VS414 ]
+"2610
+[e $ ! == -> _USBDeviceState `ui -> . `E3643 4 `ui 593  ]
+"2611
+{
+"2612
+[e = _UADDR -> & -> . . _SetupPkt 5 2 `i -> 127 `i `uc ]
+"2613
+[e $ ! != -> _UADDR `ui -> 0 `ui 594  ]
+"2614
+{
+"2615
+[e = _USBDeviceState . `E3643 5 ]
+"2616
+}
+[e $U 595  ]
+"2617
+[e :U 594 ]
+"2618
+{
+"2619
+[e = _USBDeviceState . `E3643 3 ]
+"2620
+}
+[e :U 595 ]
+"2621
+}
+[e :U 593 ]
+"2624
+[e $ ! == -> _controlTransferState `i -> 1 `i 596  ]
+"2625
+{
+"2626
+[e = . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 1 2 -> &U _CtrlTrfData `us ]
+"2627
+[e ( _USBCtrlTrfTxService ..  ]
+"2633
+[e $ ! == -> _shortPacketStatus `i -> 2 `i 597  ]
+"2634
+{
+"2637
+[e = . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 4 `i `uc ]
+"2638
+[e =| . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 128 `i `Vuc ]
+"2639
+}
+[e $U 598  ]
+"2640
+[e :U 597 ]
+"2641
+{
+"2642
+[e $ ! == -> _lastDTS `i -> 0 `i 599  ]
+"2643
+{
+"2644
+[e = . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> | -> 64 `i & -> 8 `i -> 8 `i `uc ]
+"2645
+[e =| . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 128 `i `Vuc ]
+"2646
+}
+[e $U 600  ]
+"2647
+[e :U 599 ]
+"2648
+{
+"2649
+[e = . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> | -> 0 `i & -> 8 `i -> 8 `i `uc ]
+"2650
+[e =| . . . *U *U + &U _pBDTEntryIn * -> -> -> 0 `i `ui `ux -> -> # *U &U _pBDTEntryIn `ui `ux 0 0 0 -> -> 128 `i `Vuc ]
+"2651
+}
+[e :U 600 ]
+"2652
+}
+[e :U 598 ]
+"2653
+}
+[e $U 601  ]
+"2654
+[e :U 596 ]
+"2655
+{
+"2659
+[e $ ! == -> . . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 1 0 1 `i -> 1 `i 602  ]
+"2660
+{
+"2661
+[e $ ! != . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 3 -> -> -> 0 `i `*v `*F4131 603  ]
+"2662
+{
+"2663
+[e ( *U . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 3 ..  ]
+"2664
+}
+[e :U 603 ]
+"2665
+[e = . . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 1 0 1 -> -> 0 `i `uc ]
+"2666
+}
+[e :U 602 ]
+"2668
+[e = _controlTransferState -> -> 0 `i `uc ]
+"2671
+}
+[e :U 601 ]
+"2673
+[e :UE 592 ]
+}
+"2692
+[v _USBCheckStdRequest `(v ~T0 @X0 1 sf ]
+"2693
+{
+[e :U _USBCheckStdRequest ]
+[f ]
+"2694
+[e $ ! != -> . . _SetupPkt 2 1 `i >> -> 0 `i -> 5 `i 605  ]
+[e $UE 604  ]
+[e :U 605 ]
+"2696
+[e $U 607  ]
+"2697
+{
+"2698
+[e :U 608 ]
+"2699
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"2700
+[e = _USBDeviceState . `E3643 4 ]
+"2702
+[e $U 606  ]
+"2703
+[e :U 609 ]
+"2704
+[e ( _USBStdGetDscHandler ..  ]
+"2705
+[e $U 606  ]
+"2706
+[e :U 610 ]
+"2707
+[e ( _USBStdSetCfgHandler ..  ]
+"2708
+[e $U 606  ]
+"2709
+[e :U 611 ]
+"2710
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 0 &U _USBActiveConfiguration ]
+"2711
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 0 -> -> 1 `i `uc ]
+"2712
+[e = *U + &U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 1 * -> -> -> 0 `i `ui `ux -> -> # *U &U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 1 `ui `ux -> -> 1 `i `uc ]
+"2713
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"2714
+[e $U 606  ]
+"2715
+[e :U 612 ]
+"2716
+[e ( _USBStdGetStatusHandler ..  ]
+"2717
+[e $U 606  ]
+"2718
+[e :U 613 ]
+"2719
+[e :U 614 ]
+"2720
+[e ( _USBStdFeatureReqHandler ..  ]
+"2721
+[e $U 606  ]
+"2722
+[e :U 615 ]
+"2723
+[e = . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 0 0 &U *U + &U _USBAlternateInterface * -> . . _SetupPkt 7 4 `ux -> -> # *U &U _USBAlternateInterface `ui `ux ]
+"2724
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 0 -> -> 1 `i `uc ]
+"2725
+[e = *U + &U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 1 * -> -> -> 0 `i `ui `ux -> -> # *U &U . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 2 1 `ui `ux -> -> 1 `i `uc ]
+"2726
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"2727
+[e $U 606  ]
+"2728
+[e :U 616 ]
+"2729
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"2730
+[e = *U + &U _USBAlternateInterface * -> . . _SetupPkt 7 4 `ux -> -> # *U &U _USBAlternateInterface `ui `ux . . _SetupPkt 7 2 ]
+"2731
+[e $U 606  ]
+"2732
+[e :U 617 ]
+"2733
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3652 1 `E3392 -> -> 0 `i `*v -> -> 0 `i `us ]
+"2734
+[e $U 606  ]
+"2735
+[e :U 618 ]
+"2736
+[e :U 619 ]
+"2737
+[e $U 606  ]
+"2738
+}
+[e $U 606  ]
+[e :U 607 ]
+"2696
+[e [\ . . _SetupPkt 0 1 , $ -> 5 `i 608
+ , $ -> 6 `i 609
+ , $ -> 9 `i 610
+ , $ -> 8 `i 611
+ , $ -> 0 `i 612
+ , $ -> 1 `i 613
+ , $ -> 3 `i 614
+ , $ -> 10 `i 615
+ , $ -> 11 `i 616
+ , $ -> 7 `i 617
+ , $ -> 12 `i 618
+ 619 ]
+[e :U 606 ]
+"2739
+[e :UE 604 ]
+}
+"2760
+[v _USBStdFeatureReqHandler `(v ~T0 @X0 1 sf ]
+"2761
+{
+[e :U _USBStdFeatureReqHandler ]
+[f ]
+"2762
+[v _p `*S414 ~T0 @X0 1 a ]
+"2763
+[v _current_ep_data `S434 ~T0 @X0 1 a ]
+"2767
+[v _pUEP `*uc ~T0 @X0 1 a ]
+"2805
+[e $ ! && == -> . . _SetupPkt 2 4 `i -> 1 `i == -> . . _SetupPkt 2 0 `i -> 0 `i 621  ]
+"2807
+{
+"2808
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"2809
+[e $ ! == -> . . _SetupPkt 0 1 `i -> 3 `i 622  ]
+"2810
+[e = _RemoteWakeup -> -> 1 `i `a ]
+[e $U 623  ]
+"2811
+[e :U 622 ]
+"2812
+[e = _RemoteWakeup -> -> 0 `i `a ]
+[e :U 623 ]
+"2813
+}
+[e :U 621 ]
+"2816
+[e $ ! && && && && == -> . . _SetupPkt 2 4 `i -> 0 `i == -> . . _SetupPkt 2 0 `i -> 2 `i != -> . . _SetupPkt 9 4 `i -> 0 `i <= -> . . _SetupPkt 9 4 `i -> 2 `i == -> _USBDeviceState `ui -> . `E3643 6 `ui 624  ]
+"2820
+{
+"2823
+[e = . . . *U + &U _inPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _inPipes `ui `ux 1 0 3 -> -> 1 `i `uc ]
+"2826
+[e $ ! == -> . . _SetupPkt 9 6 `i -> 0 `i 625  ]
+"2827
+{
+"2828
+[e = _p *U + &U _pBDTEntryOut * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _pBDTEntryOut `ui `ux ]
+"2829
+[e = . _current_ep_data 1 . *U + &U _ep_data_out * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _ep_data_out `ui `ux 1 ]
+"2830
+}
+[e $U 626  ]
+"2831
+[e :U 625 ]
+"2832
+{
+"2833
+[e = _p *U + &U _pBDTEntryIn * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _pBDTEntryIn `ui `ux ]
+"2834
+[e = . _current_ep_data 1 . *U + &U _ep_data_in * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _ep_data_in `ui `ux 1 ]
+"2835
+}
+[e :U 626 ]
+"2841
+[e $ ! == -> . . _current_ep_data 0 0 `i -> 0 `i 627  ]
+"2842
+{
+"2843
+[e = _p -> & -> -> _p `us `ui -> ~ -> 4 `i `ui `*S414 ]
+"2844
+}
+[e $U 628  ]
+"2845
+[e :U 627 ]
+"2846
+{
+"2847
+[e = _p -> | -> -> _p `us `ui -> -> 4 `i `ui `*S414 ]
+"2848
+}
+[e :U 628 ]
+"2853
+[e $ ! == -> . . _SetupPkt 9 6 `i -> 0 `i 629  ]
+"2854
+{
+"2855
+[e = *U + &U _pBDTEntryOut * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _pBDTEntryOut `ui `ux _p ]
+"2856
+}
+[e $U 630  ]
+"2857
+[e :U 629 ]
+"2858
+{
+"2859
+[e = *U + &U _pBDTEntryIn * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _pBDTEntryIn `ui `ux _p ]
+"2860
+}
+[e :U 630 ]
+"2863
+[e $ ! == -> . . _SetupPkt 0 1 `i -> 3 `i 631  ]
+"2864
+{
+"2865
+[e $ ! == -> . . . . *U _p 0 0 1 7 `i -> 1 `i 632  ]
+"2866
+{
+"2869
+[e $ ! == -> . . _SetupPkt 9 6 `i -> 0 `i 633  ]
+"2870
+{
+"2871
+[e = . . *U + &U _ep_data_out * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _ep_data_out `ui `ux 0 1 -> -> 1 `i `uc ]
+"2872
+}
+[e $U 634  ]
+"2873
+[e :U 633 ]
+"2874
+{
+"2875
+[e = . . *U + &U _ep_data_in * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _ep_data_in `ui `ux 0 1 -> -> 1 `i `uc ]
+"2876
+}
+[e :U 634 ]
+"2877
+}
+[e :U 632 ]
+"2880
+[e =| . . . *U _p 0 0 0 -> -> 4 `i `uc ]
+"2881
+[e =| . . . *U _p 0 0 0 -> -> 128 `i `uc ]
+"2882
+}
+[e $U 635  ]
+"2883
+[e :U 631 ]
+"2884
+{
+"2888
+[e = _p -> ^ -> -> _p `us `ui -> -> 4 `i `ui `*S414 ]
+"2890
+[e $ ! == -> . . . . *U _p 0 0 1 7 `i -> 1 `i 636  ]
+"2891
+{
+"2894
+[e =& . . . *U _p 0 0 0 -> ~ -> 128 `i `uc ]
+"2895
+[e =| . . . *U _p 0 0 0 -> -> 64 `i `uc ]
+"2896
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3652 4 `E3392 -> _p `*v -> -> # _p `ui `us ]
+"2897
+}
+[e $U 637  ]
+"2898
+[e :U 636 ]
+"2899
+{
+"2901
+[e =| . . . *U _p 0 0 0 -> -> 64 `i `uc ]
+"2902
+}
+[e :U 637 ]
+"2906
+[e = _p -> ^ -> -> _p `us `ui -> -> 4 `i `ui `*S414 ]
+"2912
+[e $ ! || != -> . . _current_ep_data 0 1 `i -> 0 `i == -> . . . . *U _p 0 0 1 7 `i -> 1 `i 638  ]
+"2913
+{
+"2914
+[e $ ! == -> . . _SetupPkt 9 6 `i -> 0 `i 639  ]
+"2915
+{
+"2916
+[e = . . *U + &U _ep_data_out * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _ep_data_out `ui `ux 0 1 -> -> 0 `i `uc ]
+"2917
+}
+[e $U 640  ]
+"2918
+[e :U 639 ]
+"2919
+{
+"2920
+[e = . . *U + &U _ep_data_in * -> . . _SetupPkt 9 4 `ux -> -> # *U &U _ep_data_in `ui `ux 0 1 -> -> 0 `i `uc ]
+"2921
+}
+[e :U 640 ]
+"2923
+[e =& . . . *U _p 0 0 0 -> ~ | | -> 128 `i -> 64 `i -> 4 `i `uc ]
+"2926
+[e ( _USER_USB_CALLBACK_EVENT_HANDLER (3 , , -> . `E3652 4 `E3392 -> _p `*v -> -> # _p `ui `us ]
+"2927
+}
+[e $U 641  ]
+"2928
+[e :U 638 ]
+"2929
+{
+"2931
+[e =& . . . *U _p 0 0 0 -> ~ | | -> 128 `i -> 64 `i -> 4 `i `uc ]
+"2932
+}
+[e :U 641 ]
+"2979
+[e = _pUEP + &U _UEP0 * -> -> . . _SetupPkt 9 4 `i `x -> -> # *U &U _UEP0 `i `x ]
+"2983
+[e =& *U _pUEP -> ~ -> 1 `i `uc ]
+"2984
+}
+[e :U 635 ]
+"2985
+}
+[e :U 624 ]
+"2986
+[e :UE 620 ]
+}
+"3031
+[v _USBIncrement1msInternalTimers `(v ~T0 @X0 1 ef ]
+"3032
+{
+[e :U _USBIncrement1msInternalTimers ]
+[f ]
+"3039
+[e ++ _USB1msTickCount -> -> 1 `i `Vul ]
+"3040
+[e $ ! == -> _USBBusIsSuspended `i -> 0 `i 643  ]
+"3041
+{
+"3042
+[e ++ _USBTicksSinceSuspendEnd -> -> 1 `i `Vuc ]
+"3044
+[e $ ! == -> _USBTicksSinceSuspendEnd `i -> 0 `i 644  ]
+"3045
+{
+"3046
+[e = _USBTicksSinceSuspendEnd -> -> 255 `i `uc ]
+"3047
+}
+[e :U 644 ]
+"3048
+}
+[e :U 643 ]
+"3049
+[e :UE 642 ]
+}
+"3110
+[v _USBGet1msTickCount `(ul ~T0 @X0 1 ef ]
+"3111
+{
+[e :U _USBGet1msTickCount ]
+[f ]
+"3113
+[v _localContextValue `ul ~T0 @X0 1 a ]
+"3118
+[e :U 648 ]
+"3119
+{
+"3120
+[e = _localContextValue _USB1msTickCount ]
+"3121
+}
+[e $ != _localContextValue _USB1msTickCount 648  ]
+[e :U 647 ]
+"3123
+[e ) _localContextValue ]
+[e $UE 645  ]
+"3128
+[e :UE 645 ]
+}

@@ -1,0 +1,343 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"57 ./protocol.h
+[s S2 `uc 1 `uc 1 `uc 1 `uc 1 `uc -> 38 `i ]
+[n S2 . state pos len crcLow buf ]
+"31 protocol.c
+[c E69 0 1 2 3 4 5 .. ]
+[n E69 . PARSER_WAIT_SYNC1 PARSER_WAIT_SYNC2 PARSER_HEADER PARSER_PAYLOAD PARSER_CRC_LOW PARSER_CRC_HIGH  ]
+"46 ./protocol.h
+[s S1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc -> 32 `i ]
+[n S1 . version node type flags seq len data ]
+"12 protocol.c
+[v _proto_crc16 `(us ~T0 @X0 1 ef2`*Cuc`uc ]
+{
+[e :U _proto_crc16 ]
+[v _data `*Cuc ~T0 @X0 1 r1 ]
+[v _len `uc ~T0 @X0 1 r2 ]
+[f ]
+"13
+[v _crc `us ~T0 @X0 1 a ]
+[e = _crc -> -> 65535 `ui `us ]
+"14
+[v _i `uc ~T0 @X0 1 a ]
+"15
+[v _bit `uc ~T0 @X0 1 a ]
+"17
+{
+[e = _i -> -> 0 `ui `uc ]
+[e $U 7  ]
+[e :U 4 ]
+{
+"18
+[e =^ _crc -> -> << -> -> *U + _data * -> _i `ux -> -> # *U _data `ui `ux `us `ui -> 8 `i `us `us ]
+"19
+{
+[e = _bit -> -> 0 `ui `uc ]
+[e $ < -> _bit `ui -> 8 `ui 8  ]
+[e $U 9  ]
+[e :U 8 ]
+{
+"20
+[e $ ! != & -> _crc `ui -> 32768 `ui -> -> 0 `i `ui 11  ]
+{
+"21
+[e = _crc -> ^ << -> _crc `ui -> 1 `i -> 4129 `ui `us ]
+"22
+}
+[e $U 12  ]
+[e :U 11 ]
+{
+"23
+[e = _crc -> << -> _crc `ui -> 1 `i `us ]
+"24
+}
+[e :U 12 ]
+"25
+}
+"19
+[e =+ _bit -> -> 1 `i `uc ]
+[e $ < -> _bit `ui -> 8 `ui 8  ]
+[e :U 9 ]
+"25
+}
+"26
+}
+"17
+[e =+ _i -> -> 1 `i `uc ]
+[e :U 7 ]
+[e $ < -> _i `i -> _len `i 4  ]
+[e :U 5 ]
+"26
+}
+"27
+[e ) _crc ]
+[e $UE 3  ]
+"28
+[e :UE 3 ]
+}
+"30
+[v _proto_parser_init `(v ~T0 @X0 1 ef1`*S2 ]
+{
+[e :U _proto_parser_init ]
+[v _parser `*S2 ~T0 @X0 1 r1 ]
+[f ]
+"31
+[e = . *U _parser 0 -> . `E69 0 `uc ]
+"32
+[e = . *U _parser 1 -> -> 0 `ui `uc ]
+"33
+[e = . *U _parser 2 -> -> 0 `ui `uc ]
+"34
+[e = . *U _parser 3 -> -> 0 `ui `uc ]
+"35
+[e :UE 13 ]
+}
+"37
+[v _proto_parse_byte `(a ~T0 @X0 1 ef3`*S2`uc`*S1 ]
+{
+[e :U _proto_parse_byte ]
+[v _parser `*S2 ~T0 @X0 1 r1 ]
+[v _byte `uc ~T0 @X0 1 r2 ]
+[v _out `*S1 ~T0 @X0 1 r3 ]
+[f ]
+"38
+[v _i `uc ~T0 @X0 1 a ]
+"39
+[v _expected `us ~T0 @X0 1 a ]
+"40
+[v _received `us ~T0 @X0 1 a ]
+"42
+[e $U 16  ]
+{
+"43
+[e :U 17 ]
+"44
+[e $ ! == -> _byte `ui -> 170 `ui 18  ]
+[e = . *U _parser 0 -> . `E69 1 `uc ]
+[e :U 18 ]
+"45
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+"47
+[e :U 19 ]
+"48
+[e $ ! == -> _byte `ui -> 85 `ui 20  ]
+{
+"49
+[e = . *U _parser 0 -> . `E69 2 `uc ]
+"50
+[e = . *U _parser 1 -> -> 0 `ui `uc ]
+"51
+}
+[e $U 21  ]
+[e :U 20 ]
+[e $ ! != -> _byte `ui -> 170 `ui 22  ]
+{
+"52
+[e = . *U _parser 0 -> . `E69 0 `uc ]
+"53
+}
+[e :U 22 ]
+[e :U 21 ]
+"54
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+"56
+[e :U 23 ]
+"57
+[e = *U + &U . *U _parser 4 * -> ++ . *U _parser 1 -> -> 1 `i `uc `ux -> -> # *U &U . *U _parser 4 `ui `ux _byte ]
+"58
+[e $ ! < -> . *U _parser 1 `ui -> 6 `ui 24  ]
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+[e :U 24 ]
+"60
+[e $ ! != -> *U + &U . *U _parser 4 * -> -> -> 0 `i `ui `ux -> -> # *U &U . *U _parser 4 `ui `ux `ui -> 1 `ui 25  ]
+{
+"61
+[e = . *U _parser 0 -> . `E69 0 `uc ]
+"62
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+"63
+}
+[e :U 25 ]
+"64
+[e = . *U _parser 2 *U + &U . *U _parser 4 * -> -> -> 5 `i `ui `ux -> -> # *U &U . *U _parser 4 `ui `ux ]
+"65
+[e $ ! > -> . *U _parser 2 `ui -> 32 `ui 26  ]
+{
+"66
+[e = . *U _parser 0 -> . `E69 0 `uc ]
+"67
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+"68
+}
+[e :U 26 ]
+"69
+[e = . *U _parser 0 -> ? == -> . *U _parser 2 `ui -> 0 `ui : . `E69 4 . `E69 3 `uc ]
+"70
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+"72
+[e :U 27 ]
+"73
+[e = *U + &U . *U _parser 4 * -> ++ . *U _parser 1 -> -> 1 `i `uc `ux -> -> # *U &U . *U _parser 4 `ui `ux _byte ]
+"74
+[e $ ! >= -> . *U _parser 1 `i -> -> + -> 6 `ui -> . *U _parser 2 `ui `uc `i 28  ]
+{
+"75
+[e = . *U _parser 0 -> . `E69 4 `uc ]
+"76
+}
+[e :U 28 ]
+"77
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+"79
+[e :U 29 ]
+"80
+[e = . *U _parser 3 _byte ]
+"81
+[e = . *U _parser 0 -> . `E69 5 `uc ]
+"82
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+"84
+[e :U 30 ]
+"85
+[e = _expected ( _proto_crc16 (2 , -> &U . *U _parser 4 `*Cuc -> + -> 6 `ui -> . *U _parser 2 `ui `uc ]
+"86
+[e = _received -> | -> -> . *U _parser 3 `us `ui << -> -> _byte `us `ui -> 8 `i `us ]
+"87
+[e = . *U _parser 0 -> . `E69 0 `uc ]
+"88
+[e $ ! != -> _expected `ui -> _received `ui 31  ]
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+[e :U 31 ]
+"90
+[e = . *U _out 0 *U + &U . *U _parser 4 * -> -> -> 0 `i `ui `ux -> -> # *U &U . *U _parser 4 `ui `ux ]
+"91
+[e = . *U _out 1 *U + &U . *U _parser 4 * -> -> -> 1 `i `ui `ux -> -> # *U &U . *U _parser 4 `ui `ux ]
+"92
+[e = . *U _out 2 *U + &U . *U _parser 4 * -> -> -> 2 `i `ui `ux -> -> # *U &U . *U _parser 4 `ui `ux ]
+"93
+[e = . *U _out 3 *U + &U . *U _parser 4 * -> -> -> 3 `i `ui `ux -> -> # *U &U . *U _parser 4 `ui `ux ]
+"94
+[e = . *U _out 4 *U + &U . *U _parser 4 * -> -> -> 4 `i `ui `ux -> -> # *U &U . *U _parser 4 `ui `ux ]
+"95
+[e = . *U _out 5 . *U _parser 2 ]
+"96
+{
+[e = _i -> -> 0 `ui `uc ]
+[e $U 35  ]
+[e :U 32 ]
+{
+"97
+[e = *U + &U . *U _out 6 * -> _i `ux -> -> # *U &U . *U _out 6 `ui `ux *U + &U . *U _parser 4 * -> + -> 6 `ui -> _i `ui `ux -> -> # *U &U . *U _parser 4 `ui `ux ]
+"98
+}
+"96
+[e =+ _i -> -> 1 `i `uc ]
+[e :U 35 ]
+[e $ < -> _i `i -> . *U _parser 2 `i 32  ]
+[e :U 33 ]
+"98
+}
+"99
+[e ) -> -> 1 `i `a ]
+[e $UE 14  ]
+"101
+[e :U 36 ]
+"102
+[e = . *U _parser 0 -> . `E69 0 `uc ]
+"103
+[e ) -> -> 0 `i `a ]
+[e $UE 14  ]
+"104
+}
+[e $U 15  ]
+[e :U 16 ]
+"42
+[e [\ . *U _parser 0 , $ . `E69 0 17
+ , $ . `E69 1 19
+ , $ . `E69 2 23
+ , $ . `E69 3 27
+ , $ . `E69 4 29
+ , $ . `E69 5 30
+ 36 ]
+[e :U 15 ]
+"105
+[e :UE 14 ]
+}
+"107
+[v _proto_build_frame `(uc ~T0 @X0 1 ef7`*uc`uc`uc`uc`uc`*Cuc`uc ]
+"108
+{
+[e :U _proto_build_frame ]
+"107
+[v _out `*uc ~T0 @X0 1 r1 ]
+[v _node `uc ~T0 @X0 1 r2 ]
+[v _type `uc ~T0 @X0 1 r3 ]
+[v _flags `uc ~T0 @X0 1 r4 ]
+"108
+[v _seq `uc ~T0 @X0 1 r5 ]
+[v _data `*Cuc ~T0 @X0 1 r6 ]
+[v _len `uc ~T0 @X0 1 r7 ]
+[f ]
+"109
+[v _i `uc ~T0 @X0 1 a ]
+"110
+[v _crc `us ~T0 @X0 1 a ]
+"112
+[e $ ! > -> _len `ui -> 32 `ui 38  ]
+[e ) -> -> 0 `ui `uc ]
+[e $UE 37  ]
+[e :U 38 ]
+"114
+[e = *U + _out * -> -> 0 `i `x -> -> # *U _out `i `x -> -> 170 `ui `uc ]
+"115
+[e = *U + _out * -> -> 1 `i `x -> -> # *U _out `i `x -> -> 85 `ui `uc ]
+"116
+[e = *U + _out * -> -> 2 `i `x -> -> # *U _out `i `x -> -> 1 `ui `uc ]
+"117
+[e = *U + _out * -> -> 3 `i `x -> -> # *U _out `i `x _node ]
+"118
+[e = *U + _out * -> -> 4 `i `x -> -> # *U _out `i `x _type ]
+"119
+[e = *U + _out * -> -> 5 `i `x -> -> # *U _out `i `x _flags ]
+"120
+[e = *U + _out * -> -> 6 `i `x -> -> # *U _out `i `x _seq ]
+"121
+[e = *U + _out * -> -> 7 `i `x -> -> # *U _out `i `x _len ]
+"122
+{
+[e = _i -> -> 0 `ui `uc ]
+[e $U 42  ]
+[e :U 39 ]
+{
+"123
+[e = *U + _out * -> + -> 8 `ui -> _i `ui `ux -> -> # *U _out `ui `ux *U + _data * -> _i `ux -> -> # *U _data `ui `ux ]
+"124
+}
+"122
+[e =+ _i -> -> 1 `i `uc ]
+[e :U 42 ]
+[e $ < -> _i `i -> _len `i 39  ]
+[e :U 40 ]
+"124
+}
+"125
+[e = _crc ( _proto_crc16 (2 , -> &U *U + _out * -> -> 2 `i `x -> -> # *U _out `i `x `*Cuc -> + -> 6 `ui -> _len `ui `uc ]
+"126
+[e = *U + _out * -> + -> 8 `ui -> _len `ui `ux -> -> # *U _out `ui `ux -> & -> _crc `ui -> 255 `ui `uc ]
+"127
+[e = *U + _out * -> + -> 9 `ui -> _len `ui `ux -> -> # *U _out `ui `ux -> >> -> _crc `ui -> 8 `i `uc ]
+"128
+[e ) -> + -> 10 `ui -> _len `ui `uc ]
+[e $UE 37  ]
+"129
+[e :UE 37 ]
+}
