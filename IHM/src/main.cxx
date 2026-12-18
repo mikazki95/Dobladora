@@ -39,7 +39,7 @@ bool parse_angle(const std::string& text, double& value) {
 
 class App {
 public:
-    explicit App(bool fullscreen);
+    App(bool fullscreen, bool sim_mode, const std::string& port);
     int run() { return Fl::run(); }
 
 private:
@@ -113,6 +113,8 @@ private:
     hmi::MessagePanel* alarmsMessage_ = nullptr;
     hmi::KeypadOverlay* keypad_ = nullptr;
 };
+
+
 
 App::App(bool fullscreen) : fullscreen_(fullscreen) {
     win_ = new Fl_Window(kWinW, kWinH, "Dobladora HMI - Simulacion");
@@ -437,6 +439,21 @@ void App::update_ui() {
     const bool homed = machine_->homed();
     const bool manual = machine_->mode() == IMachine::Mode::Manual;
     const bool clamp = machine_->clampSensor();
+
+    const bool online = sim_mode_ ? true : machine_->linkAlive();
+    const char* commText = sim_mode_ ? "SIMULACIÓN" : (online ? "PIC ONLINE" : "PIC OFFLINE");
+    const Fl_Color commColor = sim_mode_ ? ui::AMBER : (online ? ui::GREEN : ui::RED);
+
+    for (hmi::Header* header : {menuHeader_, operationHeader_, recipesHeader_,
+                                alarmsHeader_, testsHeader_}) {
+        if (header) header->setSim(sim_mode_);
+    }
+
+    operationStatus_->setItems({
+        {"PARO DE EMERGENCIA", "OK", ui::GREEN},
+        {"COMUNICACIÓN", commText, commColor},
+        {"SENSOR DE PINZA", clamp ? "CERRADA" : "ABIERTA", clamp ? ui::GREEN : ui::AMBER}
+    });
 
     // Estado de la barra superior.
     if (alarm) menuHeader_->setMode("ALARMA", ui::RED);
