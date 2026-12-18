@@ -8,10 +8,13 @@
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
+#include <memory>
 #include <string>
 #include <vector>
 
+#include "machine_iface.h"
 #include "machine.h"
+#include "serial_machine.h"
 #include "widgets.h"
 
 namespace {
@@ -67,7 +70,8 @@ private:
     void request_pin();
 
     Fl_Window* win_ = nullptr;
-    SimMachine machine_;
+    std::unique_ptr<IMachine> machine_;
+    bool sim_mode_ = true;
     Screen screen_ = Screen::Menu;
     bool fullscreen_ = false;
     std::string time_ = "--:--";
@@ -198,8 +202,8 @@ void App::build_operation() {
 
     modeSwitch_ = new hmi::ModeSwitch(16, 328, 380, 56);
     modeSwitch_->onChange = [this](int index) {
-        if (!machine_.canChangeMode()) return;
-        machine_.setMode(index == 0 ? SimMachine::Mode::Manual : SimMachine::Mode::Auto);
+        if (!machine_->canChangeMode()) return;
+        machine_->setMode(index == 0 ? SimMachine::Mode::Manual : SimMachine::Mode::Auto);
         update_ui();
     };
 
@@ -207,7 +211,7 @@ void App::build_operation() {
     stopButton_->setTitleSize(17);
     stopButton_->setStyle(ui::RED_DARK, ui::RED, ui::TEXT, ui::MUTED, ui::RED);
     stopButton_->onClick = [this]() {
-        machine_.stopAll();
+        machine_->stopAll();
         update_ui();
     };
 
@@ -217,21 +221,21 @@ void App::build_operation() {
     homeButton_->setSubtitleSize(13);
     homeButton_->setStyle(ui::ACCENT, ui::ACCENT, ui::DARK, ui::DARK, ui::ACCENT_DARK);
     homeButton_->onClick = [this]() {
-        machine_.home();
+        machine_->home();
         update_ui();
     };
 
     clampButton_ = new hmi::HmiButton(16, 400, 239, 80, "SUJETAR");
     clampButton_->setStyle(ui::PANEL, ui::ACCENT, ui::TEXT, ui::MUTED, ui::PANEL2);
     clampButton_->onClick = [this]() {
-        machine_.clamp(true);
+        machine_->clamp(true);
         update_ui();
     };
 
     releaseButton_ = new hmi::HmiButton(267, 400, 239, 80, "SOLTAR");
     releaseButton_->setStyle(ui::PANEL, ui::ACCENT, ui::TEXT, ui::MUTED, ui::PANEL2);
     releaseButton_->onClick = [this]() {
-        machine_.clamp(false);
+        machine_->clamp(false);
         update_ui();
     };
 
@@ -239,11 +243,11 @@ void App::build_operation() {
     bendButton_->setSubtitleSize(11);
     bendButton_->setStyle(ui::PANEL, ui::AMBER, ui::TEXT, ui::MUTED, ui::PANEL2);
     bendButton_->onPress = [this]() {
-        machine_.jog(SimMachine::Valve::Forward, true);
+        machine_->jog(SimMachine::Valve::Forward, true);
         update_ui();
     };
     bendButton_->onRelease = [this](bool) {
-        machine_.jog(SimMachine::Valve::Forward, false);
+        machine_->jog(SimMachine::Valve::Forward, false);
         update_ui();
     };
 
@@ -251,11 +255,11 @@ void App::build_operation() {
     returnButton_->setSubtitleSize(11);
     returnButton_->setStyle(ui::PANEL, ui::AMBER, ui::TEXT, ui::MUTED, ui::PANEL2);
     returnButton_->onPress = [this]() {
-        machine_.jog(SimMachine::Valve::Return, true);
+        machine_->jog(SimMachine::Valve::Return, true);
         update_ui();
     };
     returnButton_->onRelease = [this](bool) {
-        machine_.jog(SimMachine::Valve::Return, false);
+        machine_->jog(SimMachine::Valve::Return, false);
         update_ui();
     };
 
@@ -263,7 +267,7 @@ void App::build_operation() {
     autoStartButton_->setTitleSize(24);
     autoStartButton_->setStyle(ui::PANEL, ui::GREEN, ui::TEXT, ui::MUTED, ui::PANEL2);
     autoStartButton_->onClick = [this]() {
-        machine_.startAutoCycle();
+        machine_->startAutoCycle();
         update_ui();
     };
 
@@ -373,7 +377,7 @@ void App::refresh_time() {
 }
 
 void App::open_target_keypad() {
-    if (!machine_.canEditTarget() || !keypad_) return;
+    if (!machine_->canEditTarget() || !keypad_) return;
     hide_current_screen();
     keypad_->open("ÁNGULO OBJETIVO (°)", "", true, 6,
                   "Valor fuera de rango (0.5 a 180°)",
@@ -381,16 +385,16 @@ void App::open_target_keypad() {
                       double value = 0.0;
                       if (!parse_angle(text, value)) return false;
                       if (value < kMinAngle || value > kMaxAngle) return false;
-                      machine_.setTarget(value);
+                      machine_->setTarget(value);
                       update_ui();
                       return true;
                   });
 }
 
 void App::adjust_target(double delta) {
-    if (!machine_.canEditTarget()) return;
-    const double target = std::clamp(machine_.targetAngle() + delta, kMinAngle, kMaxAngle);
-    machine_.setTarget(target);
+    if (!machine_->canEditTarget()) return;
+    const double target = std::clamp(machine_->targetAngle() + delta, kMinAngle, kMaxAngle);
+    machine_->setTarget(target);
     update_ui();
 }
 
@@ -422,17 +426,17 @@ void App::tick() {
     double dt = std::chrono::duration<double>(now - lastTick_).count();
     lastTick_ = now;
     if (dt > 1.0) dt = 1.0;
-    machine_.update(dt);
+    machine_->update(dt);
     update_ui();
     Fl::repeat_timeout(0.05, tick_cb, this);
 }
 
 void App::update_ui() {
-    const bool alarm = machine_.hasAlarm();
-    const bool autoActive = machine_.autoActive();
-    const bool homed = machine_.homed();
-    const bool manual = machine_.mode() == SimMachine::Mode::Manual;
-    const bool clamp = machine_.clampSensor();
+    const bool alarm = machine_->hasAlarm();
+    const bool autoActive = machine_->autoActive();
+    const bool homed = machine_->homed();
+    const bool manual = machine_->mode() == SimMachine::Mode::Manual;
+    const bool clamp = machine_->clampSensor();
 
     // Estado de la barra superior.
     if (alarm) menuHeader_->setMode("ALARMA", ui::RED);
@@ -461,9 +465,9 @@ void App::update_ui() {
     });
 
     // Datos de operacion.
-    anglePanel_->setState(machine_.actualAngle(), machine_.targetAngle(), homed);
-    targetField_->setValue(machine_.targetAngle());
-    const bool canEdit = machine_.canEditTarget();
+    anglePanel_->setState(machine_->actualAngle(), machine_->targetAngle(), homed);
+    targetField_->setValue(machine_->targetAngle());
+    const bool canEdit = machine_->canEditTarget();
     targetField_->setEnabled(canEdit);
 
     chipClamp_->set(clamp ? "Pinza: CERRADA" : "Pinza: ABIERTA",
@@ -472,17 +476,17 @@ void App::update_ui() {
                    homed ? ui::GREEN : ui::AMBER);
     std::string valve = "REPOSO";
     Fl_Color valveColor = ui::MUTED;
-    if (machine_.valve() == SimMachine::Valve::Forward) {
+    if (machine_->valve() == SimMachine::Valve::Forward) {
         valve = "DOBLAR";
         valveColor = ui::GREEN;
-    } else if (machine_.valve() == SimMachine::Valve::Return) {
+    } else if (machine_->valve() == SimMachine::Valve::Return) {
         valve = "RETORNAR";
         valveColor = ui::GREEN;
     }
     chipValve_->set(("Válvula: " + valve).c_str(), valveColor);
 
     modeSwitch_->setSelected(manual ? 0 : 1);
-    modeSwitch_->setEnabled(machine_.canChangeMode());
+    modeSwitch_->setEnabled(machine_->canChangeMode());
 
     // Visibilidad de los controles de accion.
     if (!homed) {
@@ -509,27 +513,27 @@ void App::update_ui() {
         }
     }
 
-    homeButton_->setEnabled(machine_.canHome());
-    clampButton_->setEnabled(machine_.canClamp());
-    releaseButton_->setEnabled(machine_.canClamp());
-    bendButton_->setEnabled(machine_.canJog());
-    returnButton_->setEnabled(machine_.canJog());
+    homeButton_->setEnabled(machine_->canHome());
+    clampButton_->setEnabled(machine_->canClamp());
+    releaseButton_->setEnabled(machine_->canClamp());
+    bendButton_->setEnabled(machine_->canJog());
+    returnButton_->setEnabled(machine_->canJog());
     stopButton_->setEnabled(true);
 
     if (autoActive) {
-        autoStartButton_->setTitle(("CICLO: " + machine_.cycleText()).c_str());
+        autoStartButton_->setTitle(("CICLO: " + machine_->cycleText()).c_str());
         autoStartButton_->setEnabled(false);
     } else if (alarm) {
         autoStartButton_->setTitle("ALARMA ACTIVA");
         autoStartButton_->setEnabled(false);
     } else {
         autoStartButton_->setTitle("INICIAR CICLO");
-        autoStartButton_->setEnabled(machine_.canStartAuto());
+        autoStartButton_->setEnabled(machine_->canStartAuto());
     }
 
     // Mensaje de alarmas.
     if (alarm) {
-        alarmsMessage_->setLines({machine_.alarm(), "Revise la máquina y use PARO DE CICLO."});
+        alarmsMessage_->setLines({machine_->alarm(), "Revise la máquina y use PARO DE CICLO."});
     } else {
         alarmsMessage_->setLines({"Sin alarmas activas",
                                   "Cuando el PIC detecte una alarma aparecerá aquí."});
