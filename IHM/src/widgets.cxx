@@ -325,12 +325,24 @@ void Header::draw() {
     // Reloj alineado a la derecha.
     ui::textRight(x() + w() - 16, y() + 32, time_.c_str(), 17, ui::MUTED);
 
-    // Chip de simulacion o PIC.
+    // Chip de enlace: SIM / PIC / PIC OFF.
     const int simX = x() + w() - 240;
     const int chipY = y() + 16;
     ui::roundRect(simX, chipY, 112, 32, 16, ui::CHIP, 0, 0);
-    ui::dot(simX + 18, chipY + 16, 5, sim_ ? ui::AMBER : ui::GREEN);
-    ui::textLeft(simX + 30, chipY + 16, sim_ ? "SIM" : "PIC", 16, ui::TEXT, true);
+    const char* linkText;
+    Fl_Color linkColor;
+    if (sim_) {
+        linkText = "SIM";
+        linkColor = ui::AMBER;
+    } else if (online_) {
+        linkText = "PIC";
+        linkColor = ui::GREEN;
+    } else {
+        linkText = "PIC OFF";
+        linkColor = ui::RED;
+    }
+    ui::dot(simX + 18, chipY + 16, 5, linkColor);
+    ui::textLeft(simX + 30, chipY + 16, linkText, 16, ui::TEXT, true);
 
     // Chip de estado/modo.
     if (!modeText_.empty()) {

@@ -55,6 +55,9 @@ para probar ahí habría que pasar el USB con usbipd o usar la Orange Pi.
 
 Si se omite la ruta (`--serial`), la app recorre `/dev/ttyACM*` y
 `/dev/ttyUSB*`, escucha un heartbeat válido con `NODO=1` y usa ese puerto.
+El chip de enlace de la cabecera muestra `SIM` (amarillo), `PIC` (verde, con
+heartbeat recibido) o `PIC OFF` (rojo, modo serial sin heartbeat). Tras la
+autobúsqueda puede tardar hasta 3 s en llegar el siguiente heartbeat.
 
 **Todavía no sirve para operar la máquina:** el firmware actual del PIC solo
 manda `HEARTBEAT` y responde `PING`; el backend serial de la HMI ya tiene

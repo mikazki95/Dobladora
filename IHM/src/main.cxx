@@ -453,7 +453,7 @@ void App::update_ui() {
 
     for (hmi::Header* header : {menuHeader_, operationHeader_, recipesHeader_,
                                 alarmsHeader_, testsHeader_}) {
-        if (header) header->setSim(sim_mode_);
+        if (header) header->setConnection(sim_mode_, online);
     }
 
     operationStatus_->setItems({

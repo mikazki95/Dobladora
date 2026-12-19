@@ -92,7 +92,13 @@ public:
 
     void setMode(const std::string& modeText, Fl_Color dotColor);
     void setTime(const std::string& time);
-    void setSim(bool simulated) { sim_ = simulated; redraw(); }
+    void setSim(bool simulated) { setConnection(simulated, true); }
+    void setConnection(bool simulated, bool online) {
+        if (sim_ == simulated && online_ == online) return;
+        sim_ = simulated;
+        online_ = online;
+        redraw();
+    }
 
     std::function<void()> onHome;
 
@@ -108,6 +114,7 @@ private:
     Fl_Color modeColor_ = ui::AMBER;
     std::string time_ = "--:--";
     bool sim_ = true;
+    bool online_ = true;
 };
 
 struct StatusItem {
