@@ -4,6 +4,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /*
  * Protocolo UART/USB-CDC propio, inspirado en la arquitectura de CANopen.
  *
@@ -72,5 +76,9 @@ bool proto_parse_byte(proto_parser_t *parser, uint8_t byte, proto_frame_t *out);
 /* Construye una trama en out. Devuelve su longitud o 0 si el payload es muy grande. */
 uint8_t proto_build_frame(uint8_t *out, uint8_t node, uint8_t type, uint8_t flags,
                           uint8_t seq, const uint8_t *data, uint8_t len);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* PROTOCOL_H */

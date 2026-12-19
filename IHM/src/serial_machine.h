@@ -5,10 +5,7 @@
 #include <string>
 
 #include "machine_iface.h"
-
-extern "C" {
 #include "protocol.h"
-}
 
 class SerialMachine : public IMachine {
 public:

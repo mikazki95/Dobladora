@@ -116,8 +116,14 @@ private:
 
 
 
-App::App(bool fullscreen) : fullscreen_(fullscreen) {
-    win_ = new Fl_Window(kWinW, kWinH, "Dobladora HMI - Simulacion");
+App::App(bool fullscreen, bool sim_mode, const std::string& port)
+    : sim_mode_(sim_mode), fullscreen_(fullscreen) {
+    if (sim_mode_) {
+        machine_ = std::make_unique<SimMachine>();
+    } else {
+        machine_ = std::make_unique<SerialMachine>(port.empty() ? "/dev/ttyACM0" : port, 115200);
+    }
+    win_ = new Fl_Window(kWinW, kWinH, sim_mode_ ? "Dobladora HMI - Simulacion" : "Dobladora HMI");
     win_->color(ui::BG);
     Fl_Group::current(nullptr);
 
@@ -475,12 +481,6 @@ void App::update_ui() {
         {"EMERGENCIA", "OK", ui::GREEN}
     });
 
-    operationStatus_->setItems({
-        {"PARO DE EMERGENCIA", "OK", ui::GREEN},
-        {"COMUNICACIÓN", "SIMULACIÓN", ui::AMBER},
-        {"SENSOR DE PINZA", clamp ? "CERRADA" : "ABIERTA", clamp ? ui::GREEN : ui::AMBER}
-    });
-
     // Datos de operacion.
     anglePanel_->setState(machine_->actualAngle(), machine_->targetAngle(), homed);
     targetField_->setValue(machine_->targetAngle());
@@ -562,9 +562,21 @@ void App::update_ui() {
 
 int main(int argc, char** argv) {
     bool fullscreen = false;
+    bool sim_mode = true;
+    std::string port;
     for (int i = 1; i < argc; ++i) {
-        if (std::string(argv[i]) == "--fullscreen") fullscreen = true;
+        const std::string arg = argv[i];
+        if (arg == "--fullscreen") {
+            fullscreen = true;
+        } else if (arg == "--sim") {
+            sim_mode = true;
+        } else if (arg == "--serial") {
+            sim_mode = false;
+            if (i + 1 < argc && argv[i + 1][0] != '-') {
+                port = argv[++i];
+            }
+        }
     }
-    App app(fullscreen);
+    App app(fullscreen, sim_mode, port);
     return app.run();
 }

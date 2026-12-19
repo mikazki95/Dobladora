@@ -2,51 +2,52 @@
 
 #include <string>
 
+#include "machine_iface.h"
+
 // Backend simulado de la dobladora. Mas adelante esta misma interfaz la
 // implementara la comunicacion UART con el PIC (mapeo de registros).
-class SimMachine {
+class SimMachine : public IMachine {
 public:
-    enum class Mode { Manual, Auto };
-    enum class Valve { Rest, Forward, Return };
-    enum class Step { Idle, Clamping, Bending, Dwelling, Returning, Unclamping };
-
     SimMachine();
 
     // Avanza la simulacion. dt en segundos.
-    void update(double dt);
+    void update(double dt) override;
 
     // Ordenes desde la HMI. Las operaciones no permitidas se ignoran.
-    void setTarget(double target);
-    void setMode(Mode mode);
-    bool home();
-    void clamp(bool on);
-    void jog(Valve valve, bool on);
-    bool startAutoCycle();
-    void stopAll();
-    void clearAlarm();
+    void setTarget(double target) override;
+    void setMode(Mode mode) override;
+    bool home() override;
+    void clamp(bool on) override;
+    void jog(Valve valve, bool on) override;
+    bool startAutoCycle() override;
+    void stopAll() override;
+    void clearAlarm() override;
 
     // Estado observable.
-    double actualAngle() const { return actual_; }
-    double targetAngle() const { return target_; }
-    bool homed() const { return homed_; }
-    bool clampCommand() const { return clampCmd_; }
-    bool clampSensor() const { return clampSensor_; }
-    Valve valve() const { return valve_; }
-    Mode mode() const { return mode_; }
-    bool autoActive() const { return autoActive_; }
-    Step step() const { return step_; }
-    const std::string& alarm() const { return alarm_; }
-    bool hasAlarm() const { return !alarm_.empty(); }
+    double actualAngle() const override { return actual_; }
+    double targetAngle() const override { return target_; }
+    double confirmedTargetAngle() const override { return target_; }
+    bool targetConfirmed() const override { return target_ >= 0.5 && target_ <= 180.0; }
+    bool linkAlive() const override { return true; }
+    bool homed() const override { return homed_; }
+    bool clampCommand() const override { return clampCmd_; }
+    bool clampSensor() const override { return clampSensor_; }
+    Valve valve() const override { return valve_; }
+    Mode mode() const override { return mode_; }
+    bool autoActive() const override { return autoActive_; }
+    Step step() const override { return step_; }
+    const std::string& alarm() const override { return alarm_; }
+    bool hasAlarm() const override { return !alarm_.empty(); }
 
     // Permisos para habilitar controles de la HMI.
-    bool canClamp() const;
-    bool canJog() const;
-    bool canHome() const;
-    bool canChangeMode() const;
-    bool canEditTarget() const;
-    bool canStartAuto() const;
+    bool canClamp() const override;
+    bool canJog() const override;
+    bool canHome() const override;
+    bool canChangeMode() const override;
+    bool canEditTarget() const override;
+    bool canStartAuto() const override;
 
-    std::string cycleText() const;
+    std::string cycleText() const override;
 
 private:
     static constexpr double kMaxAngle = 180.0;

@@ -1,8 +1,8 @@
 # Dobladora HMI (prototipo V1)
 
-HMI en **C++/FLTK** para la dobladora de tubos. Por ahora corre contra un
+HMI en **C++/FLTK** para la dobladora de tubos. Por omisión corre contra un
 **backend simulado**: no se necesita el PIC ni la hidráulica para probar la
-interfaz y la secuencia.
+interfaz y la secuencia. El backend USB-serie está en integración.
 
 Estado: V1 **compilada y probada en WSL** (g++ 15.2, FLTK 1.3.11).
 
@@ -25,10 +25,11 @@ sudo apt install -y g++ libfltk1.3-dev libx11-dev
 Compilar:
 
 ```bash
-cd /mnt/d/Trabajo/Dobladora/IHM  # o ~/Dobladora/IHM en la Orange Pi
+cd /mnt/h/Trabajo/Dobladora/IHM  # o ~/Dobladora/IHM en la Orange Pi
 make
 ./dobladora_hmi                  # ventana de 1024x600
 ./dobladora_hmi --fullscreen     # pantalla completa
+./dobladora_hmi --serial /dev/ttyACM0   # backend USB CDC del PIC (en integración)
 ```
 
 En Windows 10, WSL2 no trae WSLg; para ver la ventana X11 usa VcXsrv/Xming
@@ -43,6 +44,20 @@ make test
 Al abrir la app, entra a **Operación** y toca **REFERENCIAR EJE (HOME)**.
 Después ya se habilitan Sujetar/Soltar y, con la pinza confirmada,
 Doblar/Retornar.
+
+### Backend serial (en integración)
+
+La app arranca en simulación. Con `--serial [dispositivo]` usa
+`SerialMachine` sobre el USB CDC del PIC (en la Orange Pi normalmente
+`/dev/ttyACM0`). En WSL el COM3 de Windows no aparece como `/dev/ttyACM0`;
+para probar ahí habría que pasar el USB con usbipd o usar la Orange Pi.
+
+**Todavía no sirve para operar la máquina:** el firmware actual del PIC solo
+manda `HEARTBEAT` y responde `PING`; el backend serial de la HMI ya tiene
+esbozados los comandos `SET_TARGET`, `HOME`, `CLAMP`, `JOG`, `START_AUTO` y
+`STOP`, pero esos comandos y la telemetría de posición/estado aún no están
+implementados en el PIC. En modo serial solo se puede confirmar
+`PIC ONLINE`/`PIC OFFLINE` por el heartbeat.
 
 ## Qué incluye la V1
 

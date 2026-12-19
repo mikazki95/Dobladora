@@ -4,15 +4,18 @@ FLTK_CXXFLAGS := $(shell fltk-config --cxxflags)
 FLTK_LDFLAGS := $(shell fltk-config --ldflags)
 
 TARGET := dobladora_hmi
-SOURCES := src/main.cxx src/machine.cxx src/widgets.cxx
-HEADERS := src/machine.h src/theme.h src/widgets.h
+PIC_DIR := ../pic/firmware.X
+SOURCES := src/main.cxx src/machine.cxx src/serial_machine.cxx src/widgets.cxx \
+           $(PIC_DIR)/protocol.c
+HEADERS := src/machine.h src/machine_iface.h src/serial_machine.h \
+           src/theme.h src/widgets.h $(PIC_DIR)/protocol.h
 
 .PHONY: all clean run test
 
 all: $(TARGET)
 
 $(TARGET): $(SOURCES) $(HEADERS) Makefile
-	$(CXX) $(CXXFLAGS) -I src $(FLTK_CXXFLAGS) -o $@ $(SOURCES) $(FLTK_LDFLAGS) -lm -pthread
+	$(CXX) $(CXXFLAGS) -I src -I $(PIC_DIR) $(FLTK_CXXFLAGS) -o $@ $(SOURCES) $(FLTK_LDFLAGS) -lm -pthread
 
 run: $(TARGET)
 	./$(TARGET)
