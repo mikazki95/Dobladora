@@ -7,6 +7,10 @@
 #include "machine_iface.h"
 #include "protocol.h"
 
+// Busca en /dev/ttyACM* y /dev/ttyUSB* un PIC que envie un HEARTBEAT valido
+// con NODO=PROTO_NODE_PIC. Devuelve la ruta o cadena vacia si no lo encuentra.
+std::string findPicSerialPort(int perPortTimeoutMs = 4500);
+
 class SerialMachine : public IMachine {
 public:
     SerialMachine(const std::string& device, int baud = 115200);

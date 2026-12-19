@@ -1,8 +1,10 @@
 // src/serial_machine.cxx
 #include "serial_machine.h"
 
+#include <chrono>
 #include <cstring>
 #include <fcntl.h>
+#include <glob.h>
 #include <termios.h>
 #include <unistd.h>
 
@@ -19,6 +21,19 @@ void encode_tenths_deg(double deg, uint8_t out[2]) {
 double decode_tenths_deg(const uint8_t in[2]) {
     const int raw = static_cast<int>(in[0]) | (static_cast<int>(in[1]) << 8);
     return static_cast<double>(raw) / 10.0;
+}
+
+bool configureSerialPort(int fd, int baud) {
+    termios tty{};
+    if (::tcgetattr(fd, &tty) != 0) return false;
+    ::cfmakeraw(&tty);
+    speed_t spd = B115200;
+    if (baud == 19200) spd = B19200;
+    ::cfsetispeed(&tty, spd);
+    ::cfsetospeed(&tty, spd);
+    tty.c_cc[VMIN] = 0;
+    tty.c_cc[VTIME] = 0;
+    return ::tcsetattr(fd, TCSANOW, &tty) == 0;
 }
 
 } // namespace
@@ -38,19 +53,10 @@ bool SerialMachine::openPort() {
     fd_ = ::open(device_.c_str(), O_RDWR | O_NOCTTY | O_NONBLOCK);
     if (fd_ < 0) return false;
 
-    termios tty{};
-    if (::tcgetattr(fd_, &tty) != 0) {
+    if (!configureSerialPort(fd_, baud_)) {
         closePort();
         return false;
     }
-    ::cfmakeraw(&tty);
-    speed_t spd = B115200;
-    if (baud_ == 19200) spd = B19200;
-    ::cfsetispeed(&tty, spd);
-    ::cfsetospeed(&tty, spd);
-    tty.c_cc[VMIN] = 0;
-    tty.c_cc[VTIME] = 0;
-    ::tcsetattr(fd_, TCSANOW, &tty);
     return true;
 }
 
@@ -228,4 +234,54 @@ std::string SerialMachine::cycleText() const {
         case Step::Unclamping: return "SOLTAR";
         default:               return "LISTO";
     }
+}
+
+std::string findPicSerialPort(int perPortTimeoutMs) {
+    const char* patterns[2] = {"/dev/ttyACM*", "/dev/ttyUSB*"};
+
+    for (const char* pattern : patterns) {
+        glob_t matches{};
+        if (glob(pattern, 0, nullptr, &matches) != 0) continue;
+
+        for (size_t i = 0; i < matches.gl_pathc; ++i) {
+            const char* path = matches.gl_pathv[i];
+            const int fd = ::open(path, O_RDWR | O_NOCTTY | O_NONBLOCK);
+            if (fd < 0) continue;
+            if (!configureSerialPort(fd, 115200)) {
+                ::close(fd);
+                continue;
+            }
+
+            proto_parser_t parser;
+            proto_parser_init(&parser);
+            bool found = false;
+            const auto start = std::chrono::steady_clock::now();
+
+            while (std::chrono::duration_cast<std::chrono::milliseconds>(
+                       std::chrono::steady_clock::now() - start).count() < perPortTimeoutMs) {
+                uint8_t buf[128];
+                const ssize_t n = ::read(fd, buf, sizeof(buf));
+                for (ssize_t j = 0; j < n; ++j) {
+                    proto_frame_t frame{};
+                    if (proto_parse_byte(&parser, buf[j], &frame) &&
+                        frame.type == PROTO_TYPE_HEARTBEAT &&
+                        frame.node == PROTO_NODE_PIC) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (found) break;
+                ::usleep(10000);
+            }
+
+            ::close(fd);
+            if (found) {
+                std::string result(path);
+                globfree(&matches);
+                return result;
+            }
+        }
+        globfree(&matches);
+    }
+    return "";
 }

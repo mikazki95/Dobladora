@@ -151,6 +151,7 @@ App::App(bool fullscreen, bool sim_mode, const std::string& port)
 
     if (fullscreen_) win_->fullscreen();
     win_->show();
+    win_->take_focus();
 
     lastTick_ = std::chrono::steady_clock::now();
     Fl::add_timeout(0.05, tick_cb, this);
@@ -577,6 +578,21 @@ int main(int argc, char** argv) {
             }
         }
     }
+
+    if (!sim_mode && port.empty()) {
+        std::printf("Buscando PIC en /dev/ttyACM* y /dev/ttyUSB*...\n");
+        std::fflush(stdout);
+        const std::string found = findPicSerialPort();
+        if (!found.empty()) {
+            port = found;
+            std::printf("PIC encontrado en %s\n", port.c_str());
+        } else {
+            std::fprintf(stderr,
+                         "No se encontro un PIC con heartbeat en /dev/ttyACM* ni /dev/ttyUSB*\n");
+            port = "/dev/ttyACM0";
+        }
+    }
+
     App app(fullscreen, sim_mode, port);
     return app.run();
 }

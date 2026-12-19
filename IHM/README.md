@@ -29,7 +29,8 @@ cd /mnt/h/Trabajo/Dobladora/IHM  # o ~/Dobladora/IHM en la Orange Pi
 make
 ./dobladora_hmi                  # ventana de 1024x600
 ./dobladora_hmi --fullscreen     # pantalla completa
-./dobladora_hmi --serial /dev/ttyACM0   # backend USB CDC del PIC (en integración)
+./dobladora_hmi --serial /dev/ttyACM0   # backend USB CDC; ruta explícita (en integración)
+./dobladora_hmi --serial                 # busca el PIC en ttyACM* / ttyUSB* por heartbeat
 ```
 
 En Windows 10, WSL2 no trae WSLg; para ver la ventana X11 usa VcXsrv/Xming
@@ -51,6 +52,9 @@ La app arranca en simulación. Con `--serial [dispositivo]` usa
 `SerialMachine` sobre el USB CDC del PIC (en la Orange Pi normalmente
 `/dev/ttyACM0`). En WSL el COM3 de Windows no aparece como `/dev/ttyACM0`;
 para probar ahí habría que pasar el USB con usbipd o usar la Orange Pi.
+
+Si se omite la ruta (`--serial`), la app recorre `/dev/ttyACM*` y
+`/dev/ttyUSB*`, escucha un heartbeat válido con `NODO=1` y usa ese puerto.
 
 **Todavía no sirve para operar la máquina:** el firmware actual del PIC solo
 manda `HEARTBEAT` y responde `PING`; el backend serial de la HMI ya tiene
