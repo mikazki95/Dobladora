@@ -1,6 +1,7 @@
 // src/serial_machine.h
 #pragma once
 
+#include <cmath>
 #include <cstdint>
 #include <string>
 
@@ -31,7 +32,8 @@ public:
     double targetAngle() const override { return targetRequested_; }
     double confirmedTargetAngle() const override { return targetConfirmed_; }
     bool targetConfirmed() const override {
-        return hasConfirmedTarget_ && (targetConfirmed_ == targetRequested_);
+        return hasConfirmedTarget_ &&
+               (std::fabs(targetConfirmed_ - targetRequested_) < 0.05);
     }
     bool linkAlive() const override { return linkAlive_; }
 

@@ -2,6 +2,7 @@
 #include "serial_machine.h"
 
 #include <chrono>
+#include <cmath>
 #include <cstring>
 #include <fcntl.h>
 #include <glob.h>
@@ -114,6 +115,33 @@ void SerialMachine::handleFrame(const proto_frame_t& frame) {
         return;
     }
 
+    if (frame.type == PROTO_TYPE_STATE && frame.len >= PROTO_STATE_LEN) {
+        const uint8_t flags = frame.data[4];
+        const double stateTarget = decode_tenths_deg(&frame.data[2]);
+
+        actual_ = decode_tenths_deg(&frame.data[0]);
+        homed_ = (flags & PROTO_STATE_FLAG_HOMED) != 0u;
+        clampCmd_ = (flags & PROTO_STATE_FLAG_CLAMP_CMD) != 0u;
+        clampSensor_ = (flags & PROTO_STATE_FLAG_CLAMP_SNS) != 0u;
+        autoActive_ = (flags & PROTO_STATE_FLAG_AUTO) != 0u;
+        valve_ = static_cast<Valve>(frame.data[5] <= 2u ? frame.data[5] : 0u);
+        step_ = static_cast<Step>(frame.data[6] <= 5u ? frame.data[6] : 0u);
+
+        if (!waitingTargetAck_) {
+            targetRequested_ = stateTarget;
+            targetConfirmed_ = stateTarget;
+            hasConfirmedTarget_ = true;
+        } else if (std::fabs(stateTarget - targetRequested_) < 0.05) {
+            targetConfirmed_ = stateTarget;
+            hasConfirmedTarget_ = true;
+            waitingTargetAck_ = false;
+        }
+
+        heartbeatAgeSec_ = 0.0;
+        linkAlive_ = true;
+        return;
+    }
+
     // Eco de consigna: valida el seq y guarda el angulo corroborado por el MCU.
     if (frame.type == PROTO_TYPE_DONE && frame.len >= 3u && waitingTargetAck_ &&
         frame.seq == pendingTargetSeq_) {
@@ -148,7 +176,7 @@ void SerialMachine::setTarget(double target) {
     uint8_t p[2];
     encode_tenths_deg(target, p);
     uint8_t seq = 0;
-    if (sendCmd(0x10 /* SET_TARGET */, p, 2, true, &seq)) {
+    if (sendCmd(PROTO_CMD_SET_TARGET, p, 2, true, &seq)) {
         pendingTargetSeq_ = seq;
         waitingTargetAck_ = true;
     }
@@ -161,13 +189,13 @@ void SerialMachine::setMode(Mode mode) {
 
 bool SerialMachine::home() {
     if (!canHome()) return false;
-    return sendCmd(0x11 /* HOME */, nullptr, 0, true);
+    return sendCmd(PROTO_CMD_HOME, nullptr, 0, true);
 }
 
 void SerialMachine::clamp(bool on) {
     if (!canClamp()) return;
     uint8_t v = on ? 1u : 0u;
-    if (sendCmd(0x12 /* CLAMP */, &v, 1, true)) clampCmd_ = on;
+    if (sendCmd(PROTO_CMD_CLAMP, &v, 1, true)) clampCmd_ = on;
 }
 
 void SerialMachine::jog(Valve valve, bool on) {
@@ -175,7 +203,7 @@ void SerialMachine::jog(Valve valve, bool on) {
     if (on && !canJog()) return;
     uint8_t p[2] = {static_cast<uint8_t>(valve == Valve::Forward ? 1u : 2u),
                     static_cast<uint8_t>(on ? 1u : 0u)};
-    (void)sendCmd(0x13 /* JOG */, p, 2, false);
+    (void)sendCmd(PROTO_CMD_JOG, p, 2, false);
     valve_ = on ? valve : Valve::Rest;
 }
 
@@ -183,14 +211,14 @@ bool SerialMachine::startAutoCycle() {
     if (!canStartAuto()) return false;
     uint8_t p[2];
     encode_tenths_deg(targetConfirmed_, p);
-    if (!sendCmd(0x14 /* START_AUTO */, p, 2, true)) return false;
+    if (!sendCmd(PROTO_CMD_START_AUTO, p, 2, true)) return false;
     autoActive_ = true;
     return true;
 }
 
 void SerialMachine::stopAll() {
     // Enviar paro incluso si linkAlive_ esta dudoso.
-    (void)sendCmd(0xFF /* STOP */, nullptr, 0, false);
+    (void)sendCmd(PROTO_CMD_STOP, nullptr, 0, false);
     valve_ = Valve::Rest;
     autoActive_ = false;
 }
